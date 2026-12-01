@@ -1,0 +1,1605 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>دليل Claude للمعلمات</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* Layout: matches the course slides — terracotta block + off-white sheet, serif English, bold Arabic. Single light look by choice. */
+:root{
+  color-scheme:light;
+  --paper:#F8F7F4; --card:#FFFFFF; --ink:#1F1E1D; --muted:#6B6863; --line:#E7E3DC;
+  --clay:#D4876A; --clay-deep:#B8603F; --clay-soft:#F6E6DE; --night:#22211F;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --ar:"IBM Plex Sans Arabic","Geeza Pro",system-ui,-apple-system,Tahoma,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--ar);font-size:16px;line-height:1.85;direction:rtl}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+
+/* Hero: the title slide */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--card);border-radius:4px;overflow:hidden;margin-bottom:36px;border:1px solid var(--line)}
+.hero .txt{padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;gap:14px}
+.kicker{font-family:var(--serif);color:var(--clay);font-size:clamp(18px,2.2vw,24px);direction:ltr;text-align:right}
+.hero .sub{color:var(--muted);margin:0;max-width:52ch}
+.hero h1{font-family:var(--serif);font-weight:600;direction:ltr;text-align:center;font-size:clamp(44px,7.4vw,92px);line-height:.98;letter-spacing:-.01em;margin:8px 0 0}
+.pill{align-self:center;font-family:var(--serif);color:var(--clay);font-size:clamp(30px,4.2vw,52px);background:var(--paper);border-radius:999px;padding:2px 34px;box-shadow:0 6px 24px rgba(31,30,29,.06)}
+.hero .block{background:var(--clay);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:22px;position:relative;overflow:hidden}
+.mstage{position:relative;width:min(300px,80%);display:flex;flex-direction:column;align-items:center;flex:1;justify-content:flex-end}
+.mascot{width:100%;height:auto;display:block;overflow:visible}
+.bubble{background:#fff;color:var(--ink);font-weight:700;font-size:17px;padding:8px 18px;border-radius:16px;position:relative;margin-bottom:4px;box-shadow:0 6px 18px rgba(31,30,29,.12)}
+.bubble::after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.floor{width:80%;height:3px;border-radius:2px;background:rgba(255,255,255,.35);margin-top:-2px}
+/* Small mascot that walks and works out along the top of each lesson */
+.mtrack{position:relative;height:80px;margin:-6px 0 18px;direction:ltr;border-bottom:2px dashed var(--line)}
+.mwalker{position:absolute;left:0;bottom:-3px;width:96px}
+.mwalker .mascot{width:96px}
+/* End-of-page celebration */
+.finale{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.finale .ftxt{padding:clamp(22px,4vw,44px)}
+.finale h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 8px;line-height:1.35;text-wrap:balance}
+.finale p{color:var(--muted);margin:0 0 16px;max-width:46ch}
+.finale .fen{font-family:var(--serif);color:var(--clay);font-size:22px;direction:ltr;text-align:right}
+.finale .fstage{position:relative;background:var(--paper);height:100%;min-height:280px;display:flex;align-items:flex-end;justify-content:center;padding:20px 20px 30px;overflow:hidden}
+.finale .fstage .mascot{width:min(240px,70%)}
+.cfx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.cfx i{position:absolute;width:10px;height:10px;left:0;top:0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);z-index:51;background:var(--night);color:#F3F1EC;border-radius:16px;padding:10px 20px 10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.toast .mascot{width:56px;flex:none}
+.toast b{display:block;color:#fff}
+.toast small{color:#B9B4AC}
+.meter{background:rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:12px 14px;width:100%;max-width:300px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
+.meter .bar{height:8px;border-radius:6px;background:rgba(255,255,255,.3);overflow:hidden;margin-top:6px}
+.meter .fill{height:100%;background:#fff;width:0;transition:width .4s}
+
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}
+nav.path{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+nav.path .eyebrow{margin-bottom:8px;display:block}
+nav.path ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav.path a{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:8px;text-decoration:none}
+nav.path a:hover{background:var(--card)}
+nav.path a.on{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+nav.path .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:14px;color:var(--clay-deep);background:var(--clay-soft)}
+nav.path a.on .n{background:var(--clay);color:#fff}
+nav.path a.fin .n{background:var(--night);color:#fff}
+nav.path .t{font-weight:700;line-height:1.4;font-size:15px}
+nav.path .t em{display:block;font-style:normal;font-weight:400;font-family:var(--serif);font-size:13px;color:var(--clay);direction:ltr;text-align:right}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+
+main{min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-family:var(--serif)}
+.eyebrow span{letter-spacing:0;font-family:var(--ar)}
+article.lesson{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(20px,4vw,44px)}
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 20px}
+article h2{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.3;margin:4px 0 0;text-wrap:balance}
+.en{font-family:var(--serif);color:var(--clay);font-size:20px;direction:ltr}
+.lead{font-size:17.5px;color:var(--muted);max-width:66ch;margin:14px 0 0}
+article h3{font-size:20px;margin:34px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+article h3 .en{font-size:16px}
+article p,article li{max-width:68ch}
+
+.video{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--night);color:#F3F1EC;border-radius:6px;padding:18px 20px;margin:24px 0 8px}
+.video b{display:block;font-size:17px}
+.video span{color:#B9B4AC;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--clay);color:#fff;text-decoration:none;font:inherit;font-weight:700;padding:8px 18px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--clay-deep)}
+.btn.ghost{background:transparent;color:var(--clay-deep);box-shadow:inset 0 0 0 1.5px var(--clay)}
+
+/* Chapters: one per part of the video */
+.chapters{display:grid;gap:8px;margin-top:10px}
+.chapters .hint{color:var(--muted);font-size:14px;margin:0 0 4px}
+details.ch{border:1px solid var(--line);border-radius:6px;background:var(--card);transition:border-color .2s}
+details.ch[open]{border-color:var(--clay);background:#FFFDFB}
+details.ch summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px}
+details.ch summary::-webkit-details-marker{display:none}
+.ts{font-family:var(--serif);font-variant-numeric:tabular-nums;color:var(--clay-deep);background:var(--clay-soft);border-radius:6px;padding:1px 10px;font-size:15px;direction:ltr;min-width:62px;text-align:center}
+.ct b{display:block;font-size:16.5px;line-height:1.45}
+.ct i{font-style:normal;font-family:var(--serif);color:var(--clay);font-size:14px;direction:ltr;display:block;text-align:right}
+.chev{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:transform .2s}
+details.ch[open] .chev{transform:rotate(180deg);color:var(--clay)}
+.cbody{padding:0 16px 18px;margin-inline-start:92px}
+.cbody p{margin:0 0 10px}
+.cbody ul{margin:0 0 12px;padding-inline-start:20px}
+.cbody li{margin-bottom:4px}
+.jump{font-size:14px;padding:5px 14px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.cards div{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--card)}
+.cards div.dark{background:var(--night);color:#F3F1EC;border-color:var(--night)}
+.cards b{display:block}
+.cards small{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
+.cards .dark small{color:#B9B4AC}
+.cards i{font-style:normal;font-family:var(--serif);color:var(--clay);font-size:13px;display:block;direction:ltr;text-align:right}
+
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0;display:grid;gap:12px}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps>li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:15px;margin-top:3px}
+code{font-family:var(--mono);font-size:.86em;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:0 6px;direction:ltr;unicode-bidi:isolate}
+.ui{font-weight:700;color:var(--clay-deep)}
+.prompt{border:1px solid var(--line);border-inline-start:4px solid var(--clay);border-radius:6px;padding:14px 16px;margin:12px 0;background:var(--paper)}
+.prompt .h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.prompt .h b{font-size:14px;color:var(--clay-deep)}
+.prompt p{margin:0}
+.copy{font:inherit;font-size:13px;font-weight:700;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:2px 14px;cursor:pointer}
+.note{background:var(--night);color:#F3F1EC;padding:14px 18px;border-radius:6px;margin:18px 0}
+.note b{color:var(--clay)}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td .en{font-size:14px}
+.check{display:flex;gap:12px;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap;justify-content:space-between}
+.check label{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--clay)}
+.pager{display:flex;gap:10px;flex-wrap:wrap}
+.soon{font-size:11px;background:var(--clay-soft);color:var(--clay-deep);padding:1px 8px;border-radius:99px;font-weight:700;margin-inline-start:6px}
+footer{margin-top:44px;text-align:center;font-family:var(--serif);font-size:22px;color:var(--ink);direction:ltr}
+footer small{display:block;font-family:var(--ar);font-size:13px;color:var(--muted);direction:rtl;margin-top:6px}
+
+
+/* ===== The climb: lesson journey map ===== */
+.journey{background:var(--card);border-block:1px solid var(--line);margin:0 calc(50% - 50vw) 36px;width:100vw;overflow:hidden}
+.jhead{max-width:1140px;margin-inline:auto}
+.startbtn{align-self:center;margin-top:6px}
+.jhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px;padding:22px clamp(18px,3vw,34px) 0}
+.jhead h2{font-size:clamp(24px,3.2vw,34px);margin:2px 0 0;line-height:1.3}
+.jhead p{margin:0;color:var(--muted);font-size:15px}
+.jhead p b{color:var(--clay-deep)}
+.jmap{position:relative}
+.jmap svg{display:block;width:100%;height:auto}
+.jmap .st{cursor:pointer}
+.jmap .st:focus-visible circle.ring{stroke:var(--ink);stroke-width:4}
+.jmap .lbl{font-family:var(--ar);font-size:21px;font-weight:700;fill:var(--ink)}
+.jmap .lbl.dim{fill:#7C6A62}
+.jmap .cloud{animation:drift 38s linear infinite}
+.jmap .cloud.c2{animation-duration:52s;animation-delay:-20s}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(1160px)}}
+.jmap .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.1);opacity:0}}
+@media (max-width:640px){.jmap .lbl{display:none}}
+/* Milestone card */
+.mile{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(31,30,29,.35);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mile.on{opacity:1;visibility:visible}
+.mcard{width:min(420px,100%);background:var(--card);border-radius:24px;padding:26px 26px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.3);position:relative}
+.mcard .mstage2{height:150px;display:flex;align-items:flex-end;justify-content:center;background:var(--clay-soft);border-radius:16px;margin-bottom:16px;position:relative;overflow:hidden}
+.mcard .mstage2 > div{width:150px}
+.mcard .ken{font-family:var(--serif);color:var(--clay);font-size:20px}
+.mcard h3{font-size:26px;margin:2px 0 6px;line-height:1.35}
+.mcard p{color:var(--muted);margin:0 0 16px}
+.mcard .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.jmap .cloud,.jmap .pulse{animation:none}}
+
+/* ===== Journey scenes ===== */
+.cmap{position:absolute;inset:0;width:100%;height:100%;z-index:4;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.cmap.on{opacity:1;visibility:visible}
+.cmap .route{fill:none;stroke:#fff;stroke-width:.5;stroke-dasharray:.4 2.2;stroke-linecap:round;filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+.cmap .route.done{stroke:#E9B949;stroke-dasharray:none;stroke-width:.6}
+.cmap a{cursor:pointer}
+.cmap .pin{fill:#fff;stroke:#A9532F;stroke-width:.5}
+.cmap .pin.fin{fill:#A9532F;stroke:#fff}
+.cmap .pnum{font-family:Georgia,serif;font-size:2.3px;font-weight:700;fill:#A9532F;text-anchor:middle;dominant-baseline:central}
+.cmap .pin.fin+.pnum{fill:#fff}
+.cmap .ptag rect{fill:rgba(20,22,30,.78)}
+.cmap .ptag text{font-family:var(--ar);font-size:2.1px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.cmap .halo{fill:none;stroke:#fff;stroke-width:.6;transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}
+@keyframes halo{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.cmap a:hover .pin,.cmap a:focus-visible .pin{stroke:#E9B949;stroke-width:1}
+@media (prefers-reduced-motion:reduce){.cmap .halo{animation:none}}
+.scene{position:relative;max-width:100%;overflow:hidden;background:#1d2a3a;isolation:isolate}
+.sview{position:relative;aspect-ratio:3/2;max-width:100%;overflow:hidden}
+.scene .layer{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform,opacity,filter}
+.sview::after{content:"";position:absolute;inset:0 0 auto 0;height:58%;background:linear-gradient(to bottom,rgba(14,18,26,.78),rgba(14,18,26,.3) 60%,transparent);z-index:2;pointer-events:none}
+.walker2{position:absolute;z-index:5;width:11%;transform:translate(-50%,-100%);pointer-events:none}
+.walker2 .mascot{width:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.stext{position:absolute;z-index:4;right:0;top:0;left:0;padding:clamp(16px,3vw,30px) clamp(16px,4vw,40px) 0;color:#fff;max-width:760px}
+.stext.side{left:0;right:auto;max-width:56%}
+@media (max-width:640px){.stext.side{max-width:none}}
+.sstep{display:inline-block;background:var(--clay);color:#fff;font-weight:700;font-size:13px;padding:2px 12px;border-radius:999px;margin-bottom:8px}
+.stext h3{margin:0;font-size:clamp(22px,3.4vw,38px);line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.4);text-wrap:balance}
+.sen{font-family:var(--serif);color:#F7D8C8;font-size:clamp(15px,1.8vw,20px);direction:ltr;text-align:right}
+.stext p{margin:8px 0 0;font-size:clamp(15px,1.7vw,18px);line-height:1.8;max-width:60ch;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.stext blockquote{margin:12px 0 0;padding:10px 16px;border-inline-start:4px solid #E9B949;background:rgba(255,255,255,.12);border-radius:8px;font-size:clamp(15px,1.7vw,19px);line-height:1.8}
+.stext blockquote small{display:block;color:#E6DED6;font-size:13px;margin-top:2px}
+.snav{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 16px}
+.sdots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sdots button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-family:var(--serif);font-size:14px;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.sdots button.open{border-color:var(--clay);color:var(--clay-deep)}
+.sdots button.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+.sdots button.lock{opacity:.5;cursor:not-allowed}
+.snav .cb:disabled{opacity:.35;cursor:not-allowed}
+@media (max-width:640px){.sview::after{height:30%}.stext{position:relative;background:#1d2a3a;padding:16px}.walker2{width:14%}.stext p{font-size:14.5px}.sdots button{width:26px;height:26px}}
+/* Lesson 5 chapter buttons */
+.vchap{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:8px 0 6px}
+.vchap .seek{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.vchap .seek:hover,.vchap .seek.on{border-color:var(--clay);background:#FFFDFB}
+.vchap .ct b{display:block;font-size:15px;line-height:1.4}
+.vchap .ct i{font-style:normal;color:var(--muted);font-size:13px;line-height:1.5;display:block}
+/* Lesson video */
+.vplayer{margin:24px 0 8px;background:var(--night);border-radius:10px;overflow:hidden}
+.vplayer video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;background:#000}
+.vplayer figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:12px 18px;color:#F3F1EC}
+.vplayer figcaption span{color:#B9B4AC;font-size:14px}
+/* Animated Chrome walkthrough */
+.anim{margin:24px 0 8px}
+.stage{container-type:inline-size;position:relative;aspect-ratio:16/10;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;direction:ltr;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 14px 40px rgba(31,30,29,.10)}
+.stage *{box-sizing:border-box}
+.tabs{height:9%;background:#E9E6E1;display:flex;align-items:center;gap:1.1cqw;padding:0 2cqw}
+.tabs i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#CFC9C1}
+.tabs i:first-child{background:#E5736A}.tabs i:nth-child(2){background:#E9B949}.tabs i:nth-child(3){background:#71BC6A}
+.tab{margin-left:2cqw;background:#fff;border-radius:1cqw 1cqw 0 0;height:75%;align-self:flex-end;padding:0 3cqw;display:flex;align-items:center;font-size:1.6cqw;color:#555}
+.bar{height:10%;display:flex;align-items:center;gap:1.4cqw;padding:0 2cqw;border-bottom:1px solid #eee}
+.url{flex:1;height:64%;background:#F1EFEC;border-radius:99px;display:flex;align-items:center;padding:0 2cqw;font-size:1.8cqw;color:#333;gap:1cqw}
+.lock{color:#888}
+.caret{display:inline-block;width:.18cqw;height:2.2cqw;background:var(--clay);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ico{width:4cqw;height:4cqw;border-radius:50%;display:grid;place-items:center;font-size:2.2cqw;color:#555}
+.ico.pin-claude{color:var(--clay);background:var(--clay-soft)}
+.page{position:relative;height:81%;background:#FAFAF9}
+.store{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:3cqw}
+.store .logo{font-size:3.4cqw;color:#444;letter-spacing:.02em}
+.store .search{width:46cqw;height:5.4cqw;border:1px solid #ddd;border-radius:99px;background:#fff;display:flex;align-items:center;padding:0 2.4cqw;font-size:2cqw;gap:.6cqw}
+.result{position:absolute;inset:5% 4% auto 4%}
+.rcard{display:flex;align-items:center;gap:2cqw;background:#fff;border:1px solid #eee;border-radius:1.4cqw;padding:2.2cqw}
+.rcard b{display:block;font-size:2.4cqw}.rcard small{font-size:1.5cqw;color:#888}
+.rcard .add{margin-left:auto}
+.rlogo{width:6cqw;height:6cqw;border-radius:1.4cqw;background:var(--clay);color:#fff;display:grid;place-items:center;font-size:3.2cqw;flex:none}
+.rlogo.sm{width:3cqw;height:3cqw;font-size:1.7cqw;border-radius:.7cqw}
+.add{background:var(--clay);color:#fff;border-radius:99px;padding:.8cqw 2.2cqw;font-size:1.6cqw;font-weight:600;white-space:nowrap}
+.lines{display:grid;gap:1.4cqw;margin-top:3cqw}
+.lines i{height:1.4cqw;border-radius:1cqw;background:#EEEBE6}.lines i:nth-child(2){width:80%}.lines i:nth-child(3){width:60%}
+.dialog{position:absolute;top:6%;left:50%;width:46cqw;margin-left:-23cqw;background:#fff;border-radius:1.6cqw;box-shadow:0 1cqw 4cqw rgba(0,0,0,.18);padding:2.4cqw;display:grid;gap:1cqw;font-size:1.6cqw}
+.dialog b{font-size:2.1cqw}.dialog small{color:#777}
+.dialog .row{display:flex;justify-content:flex-end;align-items:center;gap:2cqw;margin-top:1cqw}
+.dialog em{font-style:normal;color:#666}
+.drop{position:absolute;top:1%;right:2%;width:30cqw;background:#fff;border-radius:1.4cqw;box-shadow:0 1cqw 4cqw rgba(0,0,0,.16);padding:1.6cqw;font-size:1.8cqw}
+.drop small{color:#888;font-size:1.4cqw}
+.ditem{display:flex;align-items:center;gap:1.4cqw;margin-top:1.2cqw}
+.pinbtn{margin-left:auto;font-size:1.8cqw}
+.panel{position:absolute;top:0;right:0;bottom:0;width:36%;background:#fff;border-left:1px solid #eee;box-shadow:-1cqw 0 3cqw rgba(0,0,0,.06);transform:translateX(102%)}
+.phead{height:12%;display:flex;align-items:center;padding:0 2cqw;color:var(--clay-deep);font-weight:700;font-size:1.9cqw;border-bottom:1px solid #f0f0f0}
+.pbody{position:relative;padding:2cqw;display:grid;gap:1.6cqw;align-content:start;height:88%}
+.signin{position:absolute;inset:30% 2cqw auto;display:grid;justify-items:center;gap:1.6cqw;font-size:1.8cqw}
+.msg{justify-self:end;direction:rtl;background:var(--clay-soft);border-radius:1.4cqw;padding:1cqw 1.6cqw;font-size:1.7cqw;font-family:var(--ar)}
+.perm{border:1px solid #eee;border-radius:1.4cqw;padding:1.6cqw;display:grid;gap:1cqw;font-size:1.6cqw;justify-items:start}
+.perm em{font-style:normal;color:#666;font-size:1.5cqw}
+.reply{display:grid;gap:1cqw}.reply i{height:1.3cqw;border-radius:1cqw;background:#EEEBE6}.reply i:nth-child(2){width:85%}.reply i:nth-child(3){width:55%}
+.banner{position:absolute;top:0;left:0;right:0;z-index:2;background:var(--clay);color:#fff;font-size:1.7cqw;padding:1cqw 2cqw;display:flex;gap:2cqw;align-items:center;justify-content:center}
+.banner b{background:#fff;color:var(--clay-deep);border-radius:99px;padding:.2cqw 1.6cqw}
+[data-show]{opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+[data-show].on{opacity:1;visibility:visible}
+.panel.on{transform:none}
+.dialog,.drop{transform:translateY(-1cqw)}.dialog.on,.drop.on{transform:none}
+.cursor{position:absolute;left:50%;top:50%;width:3cqw;height:3cqw;z-index:5;pointer-events:none;transition:left .8s cubic-bezier(.4,.1,.2,1),top .8s cubic-bezier(.4,.1,.2,1);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-7 1-3 7z' fill='%231F1E1D' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E")}
+.cursor::after{content:"";position:absolute;left:-1cqw;top:-1cqw;width:3cqw;height:3cqw;border-radius:50%;border:.3cqw solid var(--clay);opacity:0}
+.cursor.click::after{animation:ripple .5s ease-out}
+@keyframes ripple{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+.stage .url,.stage .add,.stage .ico{transition:box-shadow .2s}
+figcaption{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:12px}
+.cap{display:flex;gap:12px;align-items:center;min-width:0;flex:1 1 280px}
+.capn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:16px}
+.capt{font-weight:700;font-size:16.5px;line-height:1.6}
+.ctrl{display:flex;align-items:center;gap:6px}
+.cb{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.cb.play{background:var(--night);color:#fff;border-color:var(--night)}
+.dots{display:flex;gap:5px;margin-inline-start:6px}
+.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
+.dots button.on{background:var(--clay);width:22px;border-radius:5px}
+
+/* ===== Views: landing page alone, then the course ===== */
+body.home .journey,body.home .grid,body.home .finale,body.home .topbar{display:none}
+body:not(.home) .hero{display:none}
+body.home .hero{min-height:calc(100svh - 48px)}
+body.home .hero .txt{justify-content:center}
+.startbtn{font-size:19px;padding:12px 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.topbar .brand{font-family:var(--serif);font-size:20px;direction:ltr}
+.topbar .brand b{color:var(--clay)}
+/* ===== Lesson as a course: one part per page ===== */
+.lstep{margin:18px 0 6px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.lsrow{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;font-size:14.5px}
+.lsrow .lsnum{color:var(--muted)}
+.lsrow .lsnum b{color:var(--clay-deep);font-family:var(--serif);font-size:16px}
+.lsrow .lstitle{font-weight:700}
+.lsbar{display:flex;gap:4px;margin-top:10px;direction:rtl}
+.lsbar button{flex:1;height:8px;min-width:0;border:0;padding:0;border-radius:4px;background:var(--line);cursor:pointer}
+.lsbar button.seen{background:var(--clay-soft);box-shadow:inset 0 0 0 1px var(--clay)}
+.lsbar button.on{background:var(--clay)}
+.lpage{animation:pagein .35s ease-out}
+@keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chead{display:flex;gap:14px;align-items:center;margin:30px 0 14px}
+.chead .ct b{font-size:clamp(21px,2.6vw,26px);line-height:1.4}
+.chead .ct i{font-size:16px}
+.lpage .cbody{margin:0;padding:0}
+.lpage .cbody .jump{margin-top:8px}
+.check .hintx{color:var(--muted);font-size:14.5px}
+
+/* Buddy outfits: the walking Claude changes outfit on every page */
+.mwalker{width:116px}.mwalker .mascot{width:116px}
+.mtrack{height:118px}
+.acc *{transform-box:fill-box}
+.acc-bulb .glow{animation:accGlow 1.1s ease-in-out infinite alternate}
+@keyframes accGlow{from{opacity:.55}to{opacity:1}}
+.acc-up{animation:accUp 2.4s ease-in-out infinite}
+@keyframes accUp{0%{transform:translateY(6px);opacity:0}30%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.acc-steam rect{animation:accUp 1.8s ease-in-out infinite}.acc-steam rect:nth-child(2){animation-delay:.6s}
+.acc-spark rect{animation:accSpark .5s steps(2) infinite}.acc-spark rect:nth-child(2n){animation-delay:.25s}
+@keyframes accSpark{50%{opacity:0}}
+.acc-bub circle{animation:accUp 2.2s ease-out infinite}.acc-bub circle:nth-child(2){animation-delay:1.1s}
+.acc-hand{transform-origin:50% 100%;animation:accSpin 2s linear infinite}
+@keyframes accSpin{to{transform:rotate(360deg)}}
+.acc-screen{animation:accGlow 1.6s ease-in-out infinite alternate}
+.acc-bob{animation:accBob 1.4s ease-in-out infinite}
+@keyframes accBob{50%{transform:translateY(-4px)}}
+
+@media (max-width:860px){
+  .finale{grid-template-columns:minmax(0,1fr)}
+  .finale .fstage{min-height:220px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero .block{min-height:0;order:-1}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  nav.path{position:static}
+  nav.path ol{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:6px}
+  nav.path .t em{display:none}
+  .cbody{margin-inline-start:0}
+  details.ch summary{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="txt">
+      <div class="kicker">Claude, from the beginning</div>
+      <p class="sub">دورة للمعلمات خطوة بخطوة: وش هو Claude، ومن وين تفتحينه، وكيف تربطينه بـ Drive و Chrome، لين يصير يشتغل معك على كلاسيرا.</p>
+      <h1>Work Smart not hard with</h1>
+      <div class="pill">Claude</div>
+      <a class="btn startbtn" id="startBtn" href="#journey">ابدئي الدورة ←</a>
+    </div>
+    <div class="block">
+      <div class="meter" aria-live="polite">
+        <div class="lbl"><span>تقدّمك في الدورة</span><span id="pct">0 من 12</span></div>
+        <div class="bar"><div class="fill" id="fill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="topbar"><a class="btn ghost" href="#home">→ الرئيسية</a><span class="brand">Work Smart not hard with <b>Claude</b></span></div>
+
+  <section class="journey" aria-label="رحلتك في الدورة">
+    <div class="jhead">
+      <div><span class="eyebrow">THE CLIMB · <span>رحلتك</span></span><h2>رحلتك مع Claude</h2></div>
+      <p id="jstat">كل درس تخلّصينه يفتح لك مرحلة جديدة من الرحلة</p>
+    </div>
+    <div class="scene" id="scene">
+      <div class="sview">
+        <div class="layer" id="layA"></div>
+        <div class="layer" id="layB"></div>
+        <svg class="cmap" id="cmap" viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" aria-label="خريطة دروس الدورة"></svg>
+        <div class="walker2" id="sceneWalker"><div id="sceneMascot"></div></div>
+      </div>
+      <div class="stext" aria-live="polite">
+        <div class="sstep" id="sStep">المرحلة 1 من 7</div>
+        <h3 id="sTitle"></h3>
+        <div class="sen" id="sEn"></div>
+        <p id="sText"></p>
+        <blockquote id="sQuote" hidden></blockquote>
+      </div>
+    </div>
+    <div class="snav">
+      <button type="button" class="cb" id="sPrev" aria-label="المرحلة السابقة">→</button>
+      <div class="sdots" id="sDots"></div>
+      <button type="button" class="cb" id="sNext" aria-label="المرحلة التالية">←</button>
+    </div>
+  </section>
+
+  <div class="grid">
+    <nav class="path" aria-label="دروس الدورة"><span class="eyebrow">THE COURSE · <span>الدروس</span></span><ol id="nav"></ol></nav>
+    <main id="main"></main>
+  </div>
+
+  <section class="finale" aria-live="polite">
+    <div class="ftxt">
+      <div class="fen">You've got this</div>
+      <h2 id="finTitle">كل درس تخلّصينه، ساعة توفّرينها من وقتك</h2>
+      <p id="finText">علّمي على "خلّصت هذا الدرس" بعد كل درس، و Claude بيحتفل معك. وإذا خلّصتي كل الدروس، تستاهلين حفلة كاملة.</p>
+      <button type="button" class="btn" id="cheerBtn">احتفلي معي</button>
+    </div>
+    <div class="fstage" id="finStage"><div id="finMascot" style="width:min(240px,70%)"></div></div>
+  </section>
+
+  <footer>Thanks! If you have any questions, kindly Claude it.<small>إعداد المعلمة فاي الدغفق</small></footer>
+  <div class="toast" id="toast" role="status"><div id="toastMascot"></div><div><b id="toastT">أحسنتِ!</b><small id="toastS">خلّصتِ درس، كمّلي على التالي</small></div></div>
+</div>
+
+<!-- ============ Lesson 1: workshop video, split into chapters ============ -->
+<template id="l1">
+  <div class="lhead"><div><span class="eyebrow">THE BASICS · <span>الأساس</span></span><h2>ورشة Claude من البداية</h2></div><span class="en">Claude, from the beginning</span></div>
+  <p class="lead">هذا فيديو الورشة كامل (41 دقيقة) مقسّم على أجزاء. اضغطي على أي عنوان يطلع لك ملخص الجزء، ومنه تقدرين تفتحين الفيديو من نفس الدقيقة.</p>
+
+  <div class="video" data-vid="1TgDMu2hFQ6AL5IDN5Zm_s2DeYzRWwa6D">
+    <div><b>فيديو الورشة كامل</b><span>41 دقيقة · 15 جزء</span></div>
+    <a class="btn" target="_blank" rel="noopener">شاهدي من البداية ←</a>
+  </div>
+
+  <div class="chapters" data-vid="1TgDMu2hFQ6AL5IDN5Zm_s2DeYzRWwa6D">
+    <p class="hint">اضغطي على العنوان عشان تفتحين الجزء</p>
+
+    <details class="ch" data-t="0"><summary><span class="ts"></span><span class="ct"><b>البداية: اشتغلي بذكاء، مو بتعب</b><i>Work smart, not hard</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>تعريف بالورشة ووش بنغطي فيها: وش هو Claude، من وين نفتحه، طرق الشغل الثلاث، والست مزايا اللي تشتغل داخلها كلها.</p></div></details>
+
+    <details class="ch" data-t="40"><summary><span class="ts"></span><span class="ct"><b>وش هو Claude؟</b><i>What is Claude?</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p><b>Claude مساعد يشتغل، مو محرك بحث.</b> تكلمينه بالعربي أو الإنجليزي، يقرأ ملفاتك، يكتب، يحلل الدرجات، ويبني أدوات. تصححين له مرة وحدة ويتعلم طريقتك.</p>
+      <div class="cards">
+        <div><b>يفتح ملفاتك</b><small>صور السبورة، PDF، Word، والملاحظات الصوتية</small></div>
+        <div><b>يقرأ ويكتب</b><small>نصوص، اختبارات، رسائل لأولياء الأمور</small></div>
+        <div><b>يتذكر سياقك</b><small>المنهج والصف وطريقتك في الشغل</small></div>
+        <div><b>يبني أدوات</b><small>اختبار تفاعلي، لوحة متابعة، عرض، ورقة عمل</small></div>
+      </div></div></details>
+
+    <details class="ch" data-t="120"><summary><span class="ts"></span><span class="ct"><b>من وين تفتحين Claude؟</b><i>Four doors, one Claude</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><div class="cards">
+        <div><b>المتصفح</b><i>claude.ai</i><small>أسرع بداية، بدون تحميل. افتحي الموقع وسجّلي.</small></div>
+        <div><b>تطبيق الحاسوب</b><i>Desktop app</i><small>الأقوى: يشوف ملفاتك ومجلداتك، وفيه العمل المشترك Cowork.</small></div>
+        <div><b>الجوال</b><i>iOS / Android</i><small>للأفكار اللي تجيك في الطريق، وتقدرين تسندين منه مهام للحاسوب.</small></div>
+        <div class="dark"><b>الطرفية</b><i>Claude Code</i><small>للمبرمجين، ما تحتاجينه في البداية.</small></div>
+      </div>
+      <p><b>الخلاصة:</b> ابدئي اليوم من المتصفح، ونزّلي تطبيق الحاسوب قبل ما تجربين العمل المشترك على ملفاتك.</p></div></details>
+
+    <details class="ch" data-t="200"><summary><span class="ts"></span><span class="ct"><b>الصورة الكاملة: 3 طرق للشغل و6 مزايا</b><i>The whole picture</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p><b>ثلاث طرق للشغل:</b></p>
+      <div class="cards">
+        <div><b>المحادثة</b><i>Chat</i><small>تسألين وتجاوبك، حوار متصل.</small></div>
+        <div><b>العمل المشترك</b><i>Cowork</i><small>تعطينه مهمة كاملة على ملفات حقيقية، ويخلّصها.</small></div>
+        <div class="dark"><b>كلود كود</b><i>Claude Code</i><small>أداة المبرمجين في الطرفية.</small></div>
+      </div>
+      <p><b>والست مزايا اللي تشتغل داخلها كلها:</b> المشاريع (Projects)، المخرجات (Artifacts)، المهام المجدولة (Scheduled)، الإسناد (Dispatch)، التخصيص (Customize)، والتصميم (Design). بنشرح كل وحدة تحت.</p></div></details>
+
+    <details class="ch" data-t="560"><summary><span class="ts"></span><span class="ct"><b>جولة في الواجهة</b><i>Four things to find</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><ul>
+        <li><b>الشريط الجانبي:</b> المشاريع، المخرجات، المهام المجدولة، الإسناد، والتخصيص.</li>
+        <li><b>مهمة جديدة (New):</b> كل شغل جديد ابدئيه من هنا، وتلقين محادثاتك السابقة تحتها.</li>
+        <li><b>مربع الرسالة:</b> اكتبي أو أرفقي ملف بعلامة <span class="ui">+</span>، أو اسألي بصوتك من الميكروفون.</li>
+        <li><b>مفتاح Chat / Cowork:</b> أهم زر في الشاشة: سؤال سريع، ولا مهمة كاملة؟</li>
+      </ul></div></details>
+
+    <details class="ch" data-t="800"><summary><span class="ts"></span><span class="ct"><b>أي عقل تختارين؟</b><i>Sonnet, Opus, Haiku — and Effort</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>من القائمة جنب مربع الرسالة تختارين النموذج:</p>
+      <div class="tbl"><table>
+        <tr><td><b>Sonnet</b></td><td>الافتراضي لكل شغل يومي. ابدئي فيه دايمًا ولا تغيّرينه إلا لسبب.</td></tr>
+        <tr><td><b>Opus</b></td><td>للمهام الطويلة والمعقدة: تحليل بيانات المدرسة، أو خطة فصل كاملة.</td></tr>
+        <tr><td><b>Haiku</b></td><td>للأجوبة السريعة القصيرة: صياغة جملة، تصحيح إملائي، سؤال عابر.</td></tr>
+        <tr><td><b>Effort</b></td><td>كم يفكر قبل ما يجاوب. ارفعيه لما تكون الدقة أهم من السرعة.</td></tr>
+      </table></div>
+      <p>إذا ما كنتِ متأكدة، اتركي الإعداد مثل ما هو. الفرق في جودة السؤال أكبر من الفرق بين النماذج.</p></div></details>
+
+    <details class="ch" data-t="1320"><summary><span class="ts"></span><span class="ct"><b>مثال حي: Second Brain لتعلم الإنجليزي</b><i>Building a second brain</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>عرض لموقع تعليمي كامل بنيته مع Claude: خريطة فيها القراءة، الكتابة، الاستماع، المحادثة، المفردات، القواعد، ومتتبّع عادات. الفكرة إن Claude ما يكتب نص بس، يبني لك أداة حقيقية تشاركينها مع طالباتك.</p></div></details>
+
+    <details class="ch" data-t="1760"><summary><span class="ts"></span><span class="ct"><b>العمل المشترك عمليًا</b><i>Cowork in practice</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>أمثلة من شغل المعلمة الحقيقي:</p>
+      <div class="cards">
+        <div><b>مجلد فيه 120 مقال</b><small>وجّهيه للمجلد، يقرأها كلها ويعطيك ورقة ملاحظات لكل طالبة.</small></div>
+        <div><b>سجل درجات يحسب فعلًا</b><small>ملف Excel بمعادلات شغالة ومتوسطات وتلوين للطالبات اللي يحتجن متابعة.</small></div>
+        <div><b>ملاحظات متفرقة تصير خطة</b><small>صور السبورة والملاحظات الصوتية تتحول لوثيقة وحدة مرتبة.</small></div>
+        <div><b>ليلة أولياء الأمور جاهزة</b><small>من جدول الدرجات إلى عرض تقديمي كامل فيه رسوم بيانية.</small></div>
+      </div>
+      <p>وبعدها عرض للوحة الكيمياء وقائمة الإنجاز كأمثلة على أدوات بنيتها لطالباتي.</p></div></details>
+
+    <details class="ch" data-t="1880"><summary><span class="ts"></span><span class="ct"><b>المخرجات</b><i>Artifacts</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>المخرجات هي اللي يبنيها Claude في نافذة جنب المحادثة: مستند، رسم بياني، أو تطبيق صغير يشتغل فعلًا. تقدرين تضغطين فيه، تشاركينه، وتحتفظين فيه. <b>أداة، مو صورة أداة.</b></p></div></details>
+
+    <details class="ch" data-t="1920"><summary><span class="ts"></span><span class="ct"><b>الإسناد</b><i>Dispatch · Beta</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>تعطين Claude مهمة من جوالك، كتابة أو صوت، وهو ينفّذها على حاسوبك في المكتب بملفاتك وبرامجك. تجريبي، متاح لاشتراك Pro و Max، ولازم يكون الحاسوب شغال ومفتوح.</p></div></details>
+
+    <details class="ch" data-t="2000"><summary><span class="ts"></span><span class="ct"><b>التخصيص</b><i>Customize</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>صفحة وحدة تضبطين فيها طريقة شغله معك، من Customize في الشريط الجانبي:</p>
+      <div class="cards">
+        <div><b>الأنماط</b><i>Styles</i><small>أسلوب الكتابة: رسمي لرسائل المدرسة، أو مبسّط للطالبات.</small></div>
+        <div><b>الإضافات</b><i>Plugins</i><small>حزم جاهزة من المهارات والأدوات تضيفينها مرة وحدة.</small></div>
+        <div><b>الموصلات</b><i>Connectors</i><small>تربطه بـ Drive والبريد والتقويم بدل ما ترفعين الملفات.</small></div>
+        <div><b>المهارات</b><i>Skills</i><small>تعلّمينه شغلة مرة (مثل نموذج التحضير حقك)، ويعيدها كل مرة.</small></div>
+      </div></div></details>
+
+    <details class="ch" data-t="2040"><summary><span class="ts"></span><span class="ct"><b>التصميم: عرض تقديمي بلغتين</b><i>Claude Design</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>تطبيق مباشر في Claude Design: طلبت منه عرض تقديمي ثنائي اللغة (عربي وإنجليزي) لطالبات الصف العاشر من المنهج، وطلع بشرائح كاملة: المسار من القواعد للكتابة، أهدافي، وشريحة الشكر. وتعدّلين أي شريحة بالكلام أو مباشرة.</p></div></details>
+
+    <details class="ch" data-t="2240"><summary><span class="ts"></span><span class="ct"><b>أيّها أستخدم؟ مرجع سريع</b><i>Which one do I use?</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><div class="tbl"><table>
+        <tr><td>سؤال سريع أو نص أكتبه</td><td><b>المحادثة</b> <span class="en">Chat</span></td></tr>
+        <tr><td>مهمة كاملة على ملفات حقيقية</td><td><b>العمل المشترك</b> <span class="en">Cowork</span></td></tr>
+        <tr><td>عمل يتكرر كل أسبوع</td><td><b>المهام المجدولة</b> <span class="en">Scheduled</span></td></tr>
+        <tr><td>شي بصري أعرضه أو أطبعه</td><td><b>التصميم</b> <span class="en">Design</span></td></tr>
+        <tr><td>سياق ثابت أرجع له دايمًا</td><td><b>المشاريع</b> <span class="en">Projects</span></td></tr>
+        <tr><td>فكرة جتني وأنا برا</td><td><b>الإسناد</b> <span class="en">Dispatch</span></td></tr>
+      </table></div></div></details>
+
+    <details class="ch" data-t="2280"><summary><span class="ts"></span><span class="ct"><b>كيف تحصلين على إجابة أفضل</b><i>The core skill</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>أربع خطوات تنفع مع كل الأدوات:</p>
+      <div class="cards">
+        <div><b>١. أعطيه السياق</b><small>من تدرّسين، أي صف، ووش صار قبل. الإجابة الضعيفة سببها غالبًا نقص السياق.</small></div>
+        <div><b>٢. كوني محددة</b><small>بدل "اكتب اختبار": 10 أسئلة، 3 مستويات، مع مفتاح إجابة.</small></div>
+        <div><b>٣. أريه مثالًا</b><small>نموذج واحد من شغلك أنفع من ثلاث فقرات وصف.</small></div>
+        <div class="dark"><b>٤. اطلبي التفكير لا الحكم</b><small>اطلبي الأسباب والخطوات عشان تراجعينها بنفسك.</small></div>
+      </div></div></details>
+
+    <details class="ch" data-t="2360"><summary><span class="ts"></span><span class="ct"><b>ابدئي باثنتين فقط</b><i>Start with two</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><div class="cards">
+        <div><b>اليوم</b><small>شي واحد كنتِ بتكتبينه بيدك. خلي المحادثة تكتب مسودته الأولى.</small></div>
+        <div><b>هذا الأسبوع</b><small>أعطي العمل المشترك مهمة حقيقية على ملفاتك، وراقبيه وهو يكملها.</small></div>
+        <div class="dark"><b>ثم البقية</b><small>المشاريع والجدولة والتصميم، بعد ما تتعودين على هاتين.</small></div>
+      </div>
+      <p>أسبوعين من الاستخدام اليومي أنفع من عشر دورات.</p></div></details>
+
+    <details class="ch" data-t="2440"><summary><span class="ts"></span><span class="ct"><b>الختام والأسئلة</b><i>Kindly Claude it</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>إذا عندك أي سؤال، اسألي Claude نفسه أول. وبعدها كمّلي للدرس الثاني: إضافة Claude في Chrome.</p></div></details>
+  </div>
+
+  <h3>جرّبي الحين <span class="en">Try it now</span></h3>
+  <div class="prompt"><div class="h"><b>تحضير درس</b><button class="copy" type="button">نسخ</button></div>
+  <p>أنا معلمة لغة إنجليزية للصف الأول المتوسط. حضّر لي درس عن Present Simple مدته 45 دقيقة: الأهداف، التمهيد، الشرح، نشاط جماعي، والتقويم الختامي. اكتب التحضير بالعربي والأمثلة بالإنجليزي.</p></div>
+</template>
+
+<!-- ============ Lesson 2 ============ -->
+<template id="l3">
+  <div class="lhead"><div><span class="eyebrow">CONNECTORS · <span>الموصلات</span></span><h2>ربط Claude بـ Google Drive</h2></div><span class="en">Your files, without uploading</span></div>
+  <p class="lead">بدل ما تنزّلين الملف وترفعينه كل مرة، تربطين Drive مرة وحدة، وبعدها تقولين لـ Claude "افتح ملف الخطة الفصلية" ويقرأه من مكانه.</p>
+
+  <div class="video" data-vid="1TgDMu2hFQ6AL5IDN5Zm_s2DeYzRWwa6D" data-t="2000">
+    <div><b>شرحه في فيديو الورشة</b><span>جزء التخصيص والموصلات</span></div>
+    <a class="btn" target="_blank" rel="noopener">شاهدي الجزء ←</a>
+  </div>
+
+  <h3>خطوات الربط <span class="en">Connect Drive</span></h3>
+  <ol class="steps">
+    <li><div>من <code>claude.ai</code> أو التطبيق، ادخلي <span class="ui">Customize</span> من الشريط الجانبي (أو <span class="ui">Settings</span> ← <span class="ui">Connectors</span>).</div></li>
+    <li><div>دوّري على <span class="ui">Google Drive</span> واضغطي <span class="ui">Connect</span>.</div></li>
+    <li><div>تفتح لك صفحة Google: اختاري حسابك ووافقي على الصلاحيات.</div></li>
+    <li><div>ارجعي للمحادثة، اضغطي <span class="ui">+</span> وتأكدي إن Google Drive مفعّل. بعدها تختارين ملف معيّن أو تخلينه يبحث بنفسه.</div></li>
+  </ol>
+
+  <h3>أوامر جاهزة <span class="en">Prompts</span></h3>
+  <div class="prompt"><div class="h"><b>البحث في ملفاتك</b><button class="copy" type="button">نسخ</button></div>
+  <p>ابحث في الـ Drive حقي عن ملف الخطة الفصلية لمادة الإنجليزي، ولخّص لي وش الوحدات المطلوبة في الأسابيع 5 إلى 8.</p></div>
+  <div class="prompt"><div class="h"><b>من ملف إلى ورقة عمل</b><button class="copy" type="button">نسخ</button></div>
+  <p>افتح ملف "Unit 3" من الـ Drive، وطلّع منه ورقة عمل للطالبات فيها 3 أنشطة متدرجة: سهل، متوسط، وتحدي.</p></div>
+
+  <div class="note"><b>تنبيه مهم:</b> لا تعطين Claude ملفات فيها بيانات شخصية للطالبات (أسماء كاملة، أرقام هويات، درجات باسم الطالبة). احذفيها أو استبدليها بأرقام قبل.</div>
+</template>
+
+<!-- ============ Lesson 3 ============ -->
+<template id="l2">
+  <div class="lhead"><div><span class="eyebrow">THE EXTENSION · <span>الإضافة</span></span><h2>إضافة Claude في Chrome</h2></div><span class="en">Claude in Chrome</span></div>
+  <p class="lead">الإضافة تخلي Claude يشتغل داخل المتصفح: يشوف الصفحة اللي قدامك، يضغط، يكتب، ويعبّي النماذج عنك. وهي اللي نحتاجها عشان نشتغل على كلاسيرا.</p>
+
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" src="claude-chrome-extension.mp4"></video>
+    <figcaption><b>مقطع إضافة Claude في Chrome</b><span>دقيقة و16 ثانية · التثبيت خطوة بخطوة، ومثال من كلاسيرا</span></figcaption>
+  </figure>
+
+  <h3>أو تابعيها خطوة بخطوة <span class="en">Step by step</span></h3>
+  <figure class="anim" aria-label="مقطع متحرك يشرح تثبيت إضافة Claude في Chrome">
+    <div class="stage" data-step="0">
+      <div class="tabs"><i></i><i></i><i></i><span class="tab">New Tab</span></div>
+      <div class="bar">
+        <div class="url"><span class="lock">⌕</span><span class="typed"></span><span class="caret"></span></div>
+        <div class="ico pin-claude" data-show="2,3,4,5" data-delay="2600"><span>✳</span></div>
+        <div class="ico puzzle">⧉</div>
+      </div>
+      <div class="page">
+        <div class="banner" data-show="5" data-delay="600">✳ Claude is working in this tab <b>Stop</b></div>
+        <div class="store" data-show="0">
+          <div class="logo">chrome web store</div>
+          <div class="search">Claude<span class="caret"></span></div>
+        </div>
+        <div class="result" data-show="1,2,3,4,5">
+          <div class="rcard"><div class="rlogo">✳</div><div><b>Claude</b><small>anthropic.com · Featured</small></div><span class="add">Add to Chrome</span></div>
+          <div class="lines"><i></i><i></i><i></i></div>
+        </div>
+        <div class="dialog" data-show="1" data-delay="1500"><b>Add “Claude”?</b><small>It can read and change site data when you allow it</small><span class="row"><em>Cancel</em><span class="add">Add extension</span></span></div>
+        <div class="drop" data-show="2" data-delay="900"><small>Extensions</small><div class="ditem"><span class="rlogo sm">✳</span>Claude<span class="pinbtn">📌</span></div></div>
+        <aside class="panel" data-show="3,4,5" data-delay="900">
+          <div class="phead">✳ Claude</div>
+          <div class="pbody">
+            <div class="signin" data-show="3" data-delay="1400"><b>Sign in to Claude</b><span class="add">Continue</span></div>
+            <div class="msg" data-show="4,5">لخّص لي هذي الصفحة</div>
+            <div class="perm" data-show="4" data-delay="1200"><b>Allow Claude on this site?</b><span class="add">Allow once</span><em>Always allow</em></div>
+            <div class="reply" data-show="5" data-delay="1200"><i></i><i></i><i></i></div>
+          </div>
+        </aside>
+        <div class="cursor" aria-hidden="true"></div>
+      </div>
+    </div>
+    <figcaption>
+      <div class="cap"><span class="capn">1</span><span class="capt"></span></div>
+      <div class="ctrl">
+        <button type="button" class="cb prev" aria-label="الخطوة السابقة">→</button>
+        <button type="button" class="cb play" aria-label="إيقاف مؤقت">❚❚</button>
+        <button type="button" class="cb next" aria-label="الخطوة التالية">←</button>
+        <div class="dots"></div>
+      </div>
+    </figcaption>
+  </figure>
+
+  <div class="video" data-vid="1KgMQhrLI5Ch9V_WFZA2iysQLXd_bg-wJ" data-t="500">
+    <div><b>شوفيها وهي تشتغل</b><span>من فيديو Claude + Classera</span></div>
+    <a class="btn" target="_blank" rel="noopener">شاهدي الجزء ←</a>
+  </div>
+
+  <h3>التثبيت <span class="en">Install</span></h3>
+  <ol class="steps">
+    <li><div>افتحي متصفح <b>Google Chrome</b>.</div></li>
+    <li><div>من متجر Chrome (Chrome Web Store) ابحثي عن <span class="ui">Claude</span>، تأكدي إن الناشر Anthropic، واضغطي <span class="ui">Add to Chrome</span>.</div></li>
+    <li><div>اضغطي أيقونة الإضافات (قطعة البازل) أعلى المتصفح، وثبّتي Claude بالدبوس عشان يكون ظاهر دايمًا.</div></li>
+    <li><div>اضغطي أيقونة Claude وسجّلي دخول بنفس حسابك. تنفتح لوحة جانبية تكلمينه منها.</div></li>
+  </ol>
+
+  <h3>أنتِ المتحكّمة <span class="en">Permissions</span></h3>
+  <p>أول ما يحتاج Claude يشتغل على موقع، يستأذنك: مرة وحدة، أو دايمًا لهذا الموقع. ولما يكون شغّال تطلع رسالة أعلى المتصفح إن Claude يتحكم بالصفحة، ومعها زر <span class="ui">Cancel</span> توقفينه فيه بأي لحظة.</p>
+  <div class="note"><b>ملاحظة:</b> الإضافة متاحة للاشتراكات المدفوعة. وقبل أي خطوة نهائية (نشر، إرسال، حذف) خليه يوقف ويسألك، وراجعي بنفسك.</div>
+
+  <h3>مثال: التليجرام والواتساب <span class="en">Telegram &amp; WhatsApp</span></h3>
+  <p>طالبات أرسلن مشاريعهن في التليجرام بدل النموذج؟ تطبيق Claude على الكمبيوتر يقدر يفتح التليجرام بنفسه، يلقى المشاريع، ويحطها في جدول المتابعة.</p>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="tg-cover.jpg" src="tg-lesson.mp4"></video>
+    <figcaption><b>Claude يجمع مشاريع الطالبات من التليجرام</b><span>دقيقة و٢٣ · مثال حقيقي، والأسماء مخفية</span></figcaption>
+  </figure>
+
+  <h3>التليجرام والواتساب: الخطوات <span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><div>افتحي <b>تطبيق Claude على الكمبيوتر</b> (مو المتصفح)، وخلّي التليجرام أو الواتساب مفتوح على جهازك.</div></li>
+    <li><div>اكتبي طلبك بكلامك العادي: وين يدوّر، ووش يسوي باللي يلقاه.</div></li>
+    <li><div>يستأذنك يستخدم التطبيقات اللي على جهازك. وافقي على التطبيق اللي تحتاجينه بس.</div></li>
+    <li><div>يفتح التطبيق ويبحث، ويحط النتيجة في الجدول، ويعطيك تقرير: وش سوّى، ووش ما قدر يسويه.</div></li>
+  </ol>
+  <div class="note"><b>ملاحظة:</b> تقدرين تسوينها بطريقتين: من تطبيق Claude على الكمبيوتر (يفتح تطبيق التليجرام أو الواتساب اللي على جهازك، مثل المقطع)، أو من إضافة Claude في Chrome إذا فاتحة <span dir="ltr">web.telegram.org</span> أو <span dir="ltr">web.whatsapp.com</span> في المتصفح.</div>
+
+  <h3>التليجرام والواتساب: جرّبي <span class="en">Try it</span></h3>
+  <div class="prompt"><div class="h"><b>مشاريع من التليجرام إلى الجدول</b><button class="copy" type="button">نسخ</button></div><p>روح للتليجرام وشوف مين من الطالبات أرسلت مشروع LinkedIn، ووش المشاكل اللي يواجهونها. واللي سلّمت في التليجرام بدل النموذج، حطها في جدول المتابعة مع التاريخ، واكتب في الملاحظات «عبر التليجرام». وبعدها عطني تقرير.</p></div>
+  <div class="prompt"><div class="h"><b>ملخص رسائل أولياء الأمور</b><button class="copy" type="button">نسخ</button></div><p>افتح الواتساب، واقرأ رسائل مجموعة أولياء الأمور من آخر أسبوع، ولخّص لي الأسئلة اللي تحتاج رد مني. لا ترسل أي رسالة.</p></div>
+
+  <div class="note"><b>انتبهي:</b> Claude يشوف اللي على شاشتك. سكّري المحادثات الخاصة قبل، واطلبي منه صراحة «لا ترسل أي رسالة»، وراجعي الجدول بعده.</div>
+</template>
+
+<!-- ============ Lesson 4: Classera video, split into chapters ============ -->
+<template id="l4">
+  <div class="lhead"><div><span class="eyebrow">IN PRACTICE · <span>تطبيق</span></span><h2>Claude وكلاسيرا</h2></div><span class="en">Claude + Classera</span></div>
+  <p class="lead">هنا نجمع كل شي: تطبيق الحاسوب يقرأ ملفاتك، والإضافة تتحكم بكلاسيرا. Claude يراجع المقرر ويقول لك وش الناقص، وبعدها ينزّل التحاضير أسبوع بأسبوع بدالك.</p>
+
+  <div class="video" data-vid="1KgMQhrLI5Ch9V_WFZA2iysQLXd_bg-wJ">
+    <div><b>فيديو Claude + Classera</b><span>10 دقائق · 7 أجزاء</span></div>
+    <a class="btn" target="_blank" rel="noopener">شاهدي من البداية ←</a>
+  </div>
+
+  <div class="chapters" data-vid="1KgMQhrLI5Ch9V_WFZA2iysQLXd_bg-wJ">
+    <p class="hint">اضغطي على العنوان عشان تفتحين الجزء</p>
+    <details class="ch" data-t="0"><summary><span class="ts"></span><span class="ct"><b>التجهيز: Claude وكلاسيرا جنب بعض</b><i>Setting up</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><ul>
+        <li>تطبيق Claude للحاسوب مفتوح (نزّليه من <code>claude.ai/download</code>).</li>
+        <li>إضافة Claude في Chrome مثبّتة ومسجّلة (الدرس الثالث).</li>
+        <li>كلاسيرا مفتوح في Chrome وأنتِ مسجلة دخولك بنفسك. Claude ما يحتاج كلمة مرورك أبدًا.</li>
+      </ul></div></details>
+
+    <details class="ch" data-t="50"><summary><span class="ts"></span><span class="ct"><b>جولة في المقرر على كلاسيرا</b><i>The course page</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>صفحة إدارة المحتوى في المقرر، وفيها قسم <span class="ui">التحاضير</span> و<span class="ui">الأدوات الخارجية</span>. هذا المكان اللي بنخلي Claude يشتغل فيه.</p></div></details>
+
+    <details class="ch" data-t="200"><summary><span class="ts"></span><span class="ct"><b>تجهيز ملف الخطة وخريطة الفصل</b><i>Term curriculum map</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>أعطيت Claude ملف PDF للخطة وطلبت منه يحتفظ بأول ثلاث صفحات بس. بعدها طلبت منه يوزّع كل الوحدات على الأسابيع، ويسوي لكل أسبوع تحضير، وطلع بخريطة الفصل الدراسي كاملة.</p>
+      <div class="prompt"><div class="h"><b>خريطة الفصل</b><button class="copy" type="button">نسخ</button></div>
+      <p>هذا ملف الخطة الفصلية. وزّع كل الوحدات على الأسابيع، وسوّ لي جدول فيه لكل أسبوع: الوحدة، الدرس، والتحضير المختصر. وبعدها وريني الشغل كامل.</p></div></div></details>
+
+    <details class="ch" data-t="250"><summary><span class="ts"></span><span class="ct"><b>مجلد التحاضير على سطح المكتب</b><i>The lesson plans folder</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>مجلد اسمه <b>lesson plans</b> فيه ملف لكل أسبوع (Week02، Week03 ...). كل ما كانت الأسماء واضحة ومرتبة، كان شغل Claude أدق.</p></div></details>
+
+    <details class="ch" data-t="350"><summary><span class="ts"></span><span class="ct"><b>تقرير: وش الناقص في المقرر؟</b><i>What's missing</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>Claude فتح كلاسيرا وطلّع تقرير واضح: ما فيه واجبات ولا اختبارات، والتحاضير فاضية رغم إنها تظهر في الخطة الأسبوعية للطالبات وأولياء الأمور، ونقاط النشاط وقفت. واقترح من وين أبدأ.</p>
+      <div class="prompt"><div class="h"><b>مراجعة المقرر</b><button class="copy" type="button">نسخ</button></div>
+      <p>افتح صفحة المقرر في كلاسيرا اللي في المتصفح، وقول لي وش الموجود فيه حاليًا ووش الناقص: الواجبات، الاختبارات، التحاضير، المرفقات، والنقاط. وبعدها اقترح لي من وين أبدأ.</p></div></div></details>
+
+    <details class="ch" data-t="400"><summary><span class="ts"></span><span class="ct"><b>طلب رفع التحاضير وإذن المجلد</b><i>Allow once</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><div class="prompt"><div class="h"><b>رفع التحاضير</b><button class="copy" type="button">نسخ</button></div>
+      <p>فيه مجلد على سطح المكتب اسمه lesson plans. خذ تحاضير الأسابيع من 1 إلى 10 وحطها في كلاسيرا في قسم التحاضير، كل أسبوع في مكانه. خلها ظاهرة للإدارة لكن لا تظهر للطالبات. وقبل ما تحفظ أي شي، وريني أول أسبوع عشان أتأكد.</p></div>
+      <p>Claude يطلب إذن الوصول للمجلد. اقرئي الطلب واضغطي <span class="ui">Allow once</span> (السماح مرة وحدة).</p></div></details>
+
+    <details class="ch" data-t="450"><summary><span class="ts"></span><span class="ct"><b>Claude يسأل قبل ما يشتغل</b><i>Which weeks?</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>لقى في أسماء الملفات ترقيمين (أسبوع المدرسة وأسبوع المنهج)، فسأل أي واحد أقصد واقترح الأنسب. هذا اللي نبيه: لما يكون فيه شك، يسأل بدل ما يخمّن.</p></div></details>
+
+    <details class="ch" data-t="500"><summary><span class="ts"></span><span class="ct"><b>Claude يعبّي التحاضير في كلاسيرا</b><i>Filling the lesson plans</i></span><span class="chev">⌄</span></summary>
+      <div class="cbody"><p>تطلع رسالة أعلى Chrome إن Claude يتحكم بالمتصفح. يدخل <span class="ui">التحاضير</span> ← <span class="ui">إضافة تحضير</span>، ويعبّي التاريخ والمحتوى أسبوع بأسبوع. تابعيه، وراجعي أول تحضير قبل ما يكمل الباقي.</p></div></details>
+  </div>
+
+  <div class="note"><b>عشان يصير أذكى مع كل استخدام:</b> سوّي <b>Project</b> باسم مادتك، وارفعي فيه الخطة الفصلية والمنهج، واكتبي في التعليمات معلومات ثابتة: المادة، الصفوف، وطريقة التحضير المعتمدة في مدرستك. بعدها كل محادثة تبدأ وهو فاهمك.</div>
+</template>
+
+<!-- ============ Lesson 5 ============ -->
+<template id="l5">
+  <div class="lhead"><div><span class="eyebrow">INTERACTIVE LESSONS · <span>الدروس التفاعلية</span></span><h2>الدروس التفاعلية بصيغة HTML</h2></div><span class="en">Interactive lessons</span></div>
+  <p class="lead">درس يشبه البوربوينت، بس الطالبات يتفاعلن فيه: يضغطن ويسحبن ويجاوبن ويجمعن نقاط. شوفي أمثلة حيّة من دروس المعلمات، وكيف تطلبين من Claude نفس الشي لدرسك.</p>
+
+  <figure class="vplayer">
+    <video class="lv5" controls playsinline preload="metadata" poster="interactive-cover.jpg" src="interactive-lesson.mp4"></video>
+    <figcaption><b>كيف صارت الدروس تفاعلية</b><span>دقيقتين · أمثلة من ٦ معلمات</span></figcaption>
+  </figure>
+
+  <h3>أجزاء الفيديو <span class="en">Jump to a part</span></h3>
+  <div class="vchap">
+<button type="button" class="seek" data-t="0"><span class="ts">0:00</span><span class="ct"><b>البداية</b><i>درس تفاعلي بصيغة HTML</i></span></button>
+<button type="button" class="seek" data-t="5.5"><span class="ts">0:05</span><span class="ct"><b>وش حطينا؟</b><i>الدليل MD + الدرس + رسالة واضحة</i></span></button>
+<button type="button" class="seek" data-t="15"><span class="ts">0:15</span><span class="ct"><b>كيمياء · أ. شيخه الربيّع</b><i>لغز المطبخ، المختبر الافتراضي، نقاط الفرق</i></span></button>
+<button type="button" class="seek" data-t="28.1"><span class="ts">0:28</span><span class="ct"><b>فيزياء · أ. ياسمين الحربي</b><i>تسحب الوتر وتطلق السهم</i></span></button>
+<button type="button" class="seek" data-t="37.6"><span class="ts">0:37</span><span class="ct"><b>قرآن كريم · أ. نوال الدوسري</b><i>بطاقات تنكشف وشجرة تتغير</i></span></button>
+<button type="button" class="seek" data-t="46.3"><span class="ts">0:46</span><span class="ct"><b>رياضيات · أ. إلهام</b><i>تختار وتتصحح فورًا</i></span></button>
+<button type="button" class="seek" data-t="55.8"><span class="ts">0:55</span><span class="ct"><b>لغة عربية · أ. نورة القحطاني</b><i>لغز يتكشف، صح أو خطأ</i></span></button>
+<button type="button" class="seek" data-t="64.3"><span class="ts">1:04</span><span class="ct"><b>إنجليزي · أ. نهلاء</b><i>زر Boss mode</i></span></button>
+<button type="button" class="seek" data-t="73.1"><span class="ts">1:13</span><span class="ct"><b>الشريط اللي تحت</b><i>مؤقت، نقاط، خريطة البنود، عجلة الأسماء</i></span></button>
+<button type="button" class="seek" data-t="86.2"><span class="ts">1:26</span><span class="ct"><b>اطلبيه لدرسك أو عرضك</b><i>الجملة اللي تكتبينها لـ Claude</i></span></button>
+<button type="button" class="seek" data-t="96.9"><span class="ts">1:36</span><span class="ct"><b>إشارة البنود للمشرفة</b><i>إظهار البنود وإخفاؤها بضغطة</i></span></button>
+<button type="button" class="seek" data-t="112.8"><span class="ts">1:52</span><span class="ct"><b>اطلبي التعديل</b><i>«كبّر الخط، وأضف لعبة»</i></span></button>
+  </div>
+
+  <h3>الرسالة اللي تكتبينها لـ Claude <span class="en">The prompt</span></h3>
+  <div class="prompt"><div class="h"><b>درس تفاعلي جديد</b><button class="copy" type="button">نسخ</button></div>
+  <p>اصنع درسًا تفاعليًا واحدًا بصيغة HTML لـ [الصف]، [الوحدة والدرس]، مدة الحصة [٣٥ دقيقة]. أريده يشبه البوربوينت لكن تفاعلي بألعاب وأسئلة ومؤقت ونقاط. أرفقت لك الدليل الاسترشادي (ملف MD)، طبّق بنوده في الدرس. أرفقت الدرس في بوربوينت فحوّله إلى درس تفاعلي (أو: اصنعه من الصفر). قبل أن تبدأ اسألني: هل أضيف ثلاث استراتيجيات أو أكثر؟ وهل تريدين ألعابًا معيّنة؟</p></div>
+  <div class="prompt"><div class="h"><b>الشريط اللي تحت</b><button class="copy" type="button">نسخ</button></div>
+  <p>أضف لدرسي شريط أدوات تحت، فيه: مؤقت، وعجلة أسماء، ونقاط للفرق، وخريطة بنود الدليل الاسترشادي.</p></div>
+  <div class="prompt"><div class="h"><b>إشارة البنود للمشرفة</b><button class="copy" type="button">نسخ</button></div>
+  <p>أضف على كل شريحة إشارة صغيرة بأرقام بنود الدليل والاستراتيجيات المستخدمة فيها، مع زر «إظهار البنود» أقدر أخفيها وأرجعها منه.</p></div>
+
+  <div class="note"><b>ليش MD مو PDF؟</b> ملف MD نص صافي، Claude يقراه أسرع وأدق ويبقى مكان أكثر للدرس. أرفقي الـ PDF مرة وحدة واكتبي «حوّل هذا الدليل إلى ملف MD» واحفظيه عندك.</div>
+</template>
+
+<!-- ============ Lesson 6: publish a lesson as a link (GitHub Pages) ============ -->
+<template id="l6">
+  <div class="lhead"><div><span class="eyebrow">SHARE IT · <span>المشاركة</span></span><h2>من درس إلى رابط</h2></div><span class="en">GitHub Pages</span></div>
+  <p class="lead">درسك التفاعلي ملف HTML، ولما ترسلينه في الواتساب كثير مرات ما ينفتح في الجوال والآيباد. الحل: نرفعه على GitHub ونرسل <b>رابط</b>، ينفتح في أي جهاز مثل أي موقع.</p>
+
+  <figure class="vplayer">
+    <video class="lv5" controls playsinline preload="metadata" poster="gp-cover.jpg" src="github-pages-lesson.mp4"></video>
+    <figcaption><b>كيف نحوّل الدرس إلى رابط</b><span>3 دقائق · مثال حقيقي من GitHub خطوة بخطوة</span></figcaption>
+  </figure>
+
+  <h3>أجزاء الفيديو <span class="en">Jump to a part</span></h3>
+  <div class="vchap">
+<button type="button" class="seek" data-t="0"><span class="ts">0:00</span><span class="ct"><b>البداية</b><i>«ما ينفتح!»</i></span></button>
+<button type="button" class="seek" data-t="7.5"><span class="ts">0:07</span><span class="ct"><b>ليش ما ينفتح؟</b><i>كود، صفحة بيضا، أزرار ما تشتغل</i></span></button>
+<button type="button" class="seek" data-t="23.9"><span class="ts">0:23</span><span class="ct"><b>الحل: رابط بدل الملف</b><i>ينفتح في أي جهاز</i></span></button>
+<button type="button" class="seek" data-t="33.4"><span class="ts">0:33</span><span class="ct"><b>وش هو GitHub؟</b><i>Repository و GitHub Pages</i></span></button>
+<button type="button" class="seek" data-t="47.7"><span class="ts">0:47</span><span class="ct"><b>الخطوات الأربع</b><i>Repository، index.html، Pages، الرابط</i></span></button>
+<button type="button" class="seek" data-t="82.1"><span class="ts">1:22</span><span class="ct"><b>مثال حقيقي على GitHub</b><i>تسجيل شاشة خطوة بخطوة</i></span></button>
+<button type="button" class="seek" data-t="139.1"><span class="ts">2:19</span><span class="ct"><b>قرآن كريم · أ. نوال الدوسري</b><i>الدرس صار رابط: جوال وآيباد</i></span></button>
+<button type="button" class="seek" data-t="148.5"><span class="ts">2:28</span><span class="ct"><b>أكثر من صفحة في مجلد</b><i>لوحة الشرف وبيت الحكمة</i></span></button>
+<button type="button" class="seek" data-t="171.9"><span class="ts">2:51</span><span class="ct"><b>كلمات بتمر عليك</b><i>Repository، Commit، Public، Pages</i></span></button>
+<button type="button" class="seek" data-t="184.8"><span class="ts">3:04</span><span class="ct"><b>نعلّم Claude ينشرها عنك</b><i>«انشر الدرس كرابط»</i></span></button>
+  </div>
+
+  <h3>ليش الدرس ما ينفتح في الجوال؟ <span class="en">Why the file fails</span></h3>
+  <p>ملف HTML مو صورة ولا PDF، هو <b>صفحة تحتاج متصفح يشغّلها</b>. والجوال والآيباد إذا وصلهم الملف في الواتساب، يفتحونه «معاينة» بس، فيطلع لك واحد من هذي:</p>
+  <div class="cards">
+    <div><b>يطلع كود</b><small>بدل الدرس، نص طويل غريب.</small></div>
+    <div><b>صفحة بيضا</b><small>ما يظهر شي أبدًا.</small></div>
+    <div><b>الأزرار ما تشتغل</b><small>يظهر الدرس بس الألعاب والمؤقت واقفة.</small></div>
+    <div class="dark"><b>الحل: رابط</b><small>نرفع الملف على الإنترنت مرة وحدة، ونرسل الرابط.</small></div>
+  </div>
+
+  <h3>وش هو GitHub؟ <span class="en">What is GitHub</span></h3>
+  <p>موقع مجاني تحطين فيه ملفاتك، وفيه خدمة اسمها <b>GitHub Pages</b> تحوّل الملفات إلى موقع حقيقي له رابط. أهم الكلمات:</p>
+  <div class="tbl"><table>
+    <tr><td><code>Repository</code></td><td>المجلد اللي تحطين فيه ملفات الدرس.</td></tr>
+    <tr><td><code>Commit</code></td><td>حفظ التعديل.</td></tr>
+    <tr><td><code>Public</code></td><td>الكل يقدر يشوفه (لازم عشان يشتغل الرابط مجانًا).</td></tr>
+    <tr><td><code>Pages</code></td><td>الخدمة اللي تنشره كموقع.</td></tr>
+    <tr><td><code>index.html</code></td><td>الصفحة الرئيسية: أول صفحة تنفتح لما أحد يدخل الرابط.</td></tr>
+  </table></div>
+
+  <h3>الخطوات <span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><div>من <code>github.com</code> اضغطي علامة <span class="ui">+</span> فوق، واختاري <span class="ui">New repository</span>.</div></li>
+    <li><div>اكتبي اسم قصير بالإنجليزي بدون مسافات (مثل <code>surat-ibrahim</code>)، تأكدي إنه <span class="ui">Public</span>، واضغطي <span class="ui">Create repository</span>.</div></li>
+    <li><div>اضغطي <span class="ui">uploading an existing file</span>، اسحبي ملف الدرس، واضغطي <span class="ui">Commit changes</span>.</div></li>
+    <li><div><b>أهم خطوة:</b> افتحي الملف، اضغطي القلم ✏️، وغيّري اسمه إلى <code>index.html</code>، واحفظي بـ <span class="ui">Commit changes</span>.</div></li>
+    <li><div>روحي <span class="ui">Settings</span> ← <span class="ui">Pages</span>، وتحت <span class="ui">Branch</span> اختاري <span class="ui">main</span> واضغطي <span class="ui">Save</span>.</div></li>
+    <li><div>انتظري دقيقة أو دقيقتين وحدّثي الصفحة. يطلع فوق <span class="ui">Your site is live at</span> ومعه الرابط: انسخيه وأرسليه.</div></li>
+  </ol>
+  <p>الرابط يكون بهذا الشكل: <code>https://your-name.github.io/lesson-name/</code> (اسم حسابك، ثم اسم المجلد). ولو عدّلتِ الدرس، ارفعي النسخة الجديدة بنفس الاسم <code>index.html</code>، والرابط ما يتغيّر.</p>
+
+  <h3>أكثر من صفحة في مجلد واحد <span class="en">One repository, many pages</span></h3>
+  <p>مثل فعاليات لوحة الشرف وبيت الحكمة داخل <b>Repository واحد</b>، ولكل صفحة رابطها:</p>
+  <div class="cards">
+    <div><b>لوحة الشرف 🏅</b><i>honor.html</i><small>ملف باسمه، رابطه ينتهي بـ <code>/honor.html</code></small></div>
+    <div><b>بيت الحكمة 🏛️</b><i>hikma/index.html</i><small>مجلد فيه index.html، رابطه ينتهي بـ <code>/hikma/</code></small></div>
+  </div>
+
+  <h3>نعلّم Claude ينشرها عنك <span class="en">Teach Claude once</span></h3>
+  <p>بدل ما تعيدين الخطوات كل مرة، تسوين لـ Claude <b>مهارة (Skill)</b> مرة وحدة. بعدها تقولين له «انشر الدرس كرابط» وترسلين الملف، ويرجع لك بالرابط جاهز.</p>
+  <div class="prompt"><div class="h"><b>اصنع المهارة (مرة وحدة)</b><button class="copy" type="button">نسخ</button></div>
+  <p>اصنع لي مهارة اسمها publish-lesson. إذا قلت لك «انشر الدرس كرابط» وأرسلت ملف درس HTML: افحصه أول، وإذا فيه أسماء طالبات نبّهني قبل النشر. بعدها سوّ Repository جديد على GitHub باسم الدرس بالإنجليزي ويكون Public، وارفع الملف باسم index.html، وفعّل GitHub Pages من فرع main، وانتظر لين يشتغل الموقع، ورجّع لي الرابط.</p></div>
+  <div class="prompt"><div class="h"><b>بعدها كل مرة</b><button class="copy" type="button">نسخ</button></div>
+  <p>انشر الدرس كرابط.</p></div>
+  <p>أول مرة بس، يطلب منك Claude تسجّلين دخولك في GitHub بنفسك من المتصفح. هو ما يحتاج كلمة مرورك أبدًا.</p>
+
+  <div class="note"><b>انتبهي للخصوصية:</b> الدرس المنشور <b>Public</b>، يعني أي أحد عنده الرابط يقدر يفتحه. قبل النشر احذفي أسماء الطالبات من الدرس (مثل قوائم عجلة الأسماء)، وأضيفيها من جهازك وقت الحصة.</div>
+</template>
+
+<!-- ============ Lesson 7: skills, connectors and ElevenLabs ============ -->
+<template id="l7">
+  <div class="lhead"><div><span class="eyebrow">SKILLS &amp; CONNECTORS · <span>المهارات والموصلات</span></span><h2>علّميه مرة… ويشتغل عنك كل يوم</h2></div><span class="en">Skills · Connectors · ElevenLabs</span></div>
+  <p class="lead">المهارة تحفظ طريقتك في شغلة معيّنة، والموصل يربط Claude ببرامجك. ومعهم ElevenLabs: صوت طبيعي لدروسك، وحتى بصوتك أنتِ.</p>
+
+  <figure class="vplayer">
+    <video class="lv5" controls playsinline preload="metadata" poster="skills-cover.jpg" src="skills-lesson.mp4"></video>
+    <figcaption><b>المهارات والموصلات و ElevenLabs</b><span>4 دقائق ونص · خطوة بخطوة على الواجهة الحقيقية</span></figcaption>
+  </figure>
+
+  <h3>أجزاء الفيديو <span class="en">Jump to a part</span></h3>
+  <div class="vchap">
+<button type="button" class="seek" data-t="0"><span class="ts">0:00</span><span class="ct"><b>البداية</b><i>كل يوم نفس الشغل؟</i></span></button>
+<button type="button" class="seek" data-t="10.24"><span class="ts">0:10</span><span class="ct"><b>وش هي المهارة؟</b><i>ملف يحفظ طريقتك</i></span></button>
+<button type="button" class="seek" data-t="24.5"><span class="ts">0:24</span><span class="ct"><b>مهارات جاهزة</b><i>PowerPoint · Word · Excel · PDF</i></span></button>
+<button type="button" class="seek" data-t="37.62"><span class="ts">0:37</span><span class="ct"><b>مثال: بوربوينت</b><i>درس الطاقة في ٨ شرائح</i></span></button>
+<button type="button" class="seek" data-t="47.35"><span class="ts">0:47</span><span class="ct"><b>مثال: ورقة عمل</b><i>ثلاث مستويات ومفتاح إجابة</i></span></button>
+<button type="button" class="seek" data-t="58.69"><span class="ts">0:58</span><span class="ct"><b>اختبار + Google Sheets</b><i>سلّمت أو لم تسلّم</i></span></button>
+<button type="button" class="seek" data-t="71.44"><span class="ts">1:11</span><span class="ct"><b>شرح: جدول مشروع LinkedIn</b><i>ردود النموذج ← الفصل ← الملخص</i></span></button>
+<button type="button" class="seek" data-t="113.11"><span class="ts">1:53</span><span class="ct"><b>اصنعي مهارتك</b><i>«حوّل طريقتنا إلى مهارة»</i></span></button>
+<button type="button" class="seek" data-t="124.92"><span class="ts">2:04</span><span class="ct"><b>وين ألقى مهاراتي؟</b><i>القائمة الجانبية ← Plugins ← Skills</i></span></button>
+<button type="button" class="seek" data-t="143.25"><span class="ts">2:23</span><span class="ct"><b>إضافة جديد</b><i>Add ← Create with Claude</i></span></button>
+<button type="button" class="seek" data-t="156.9"><span class="ts">2:36</span><span class="ct"><b>المهارات ما لها حد</b><i>حدّها تفكيرك</i></span></button>
+<button type="button" class="seek" data-t="183.86"><span class="ts">3:03</span><span class="ct"><b>الموصلات</b><i>Plugins ← Connectors</i></span></button>
+<button type="button" class="seek" data-t="208.25"><span class="ts">3:28</span><span class="ct"><b>ElevenLabs</b><i>وش يسوي؟</i></span></button>
+<button type="button" class="seek" data-t="223.33"><span class="ts">3:43</span><span class="ct"><b>ربط ElevenLabs</b><i>Plugins ← Connectors ← ElevenLabs</i></span></button>
+<button type="button" class="seek" data-t="238.02"><span class="ts">3:58</span><span class="ct"><b>اختاري الصوت</b><i>داخل الدرس أو فيديو كامل</i></span></button>
+<button type="button" class="seek" data-t="251.72"><span class="ts">4:11</span><span class="ct"><b>صوتك أنتِ</b><i>نسخ الصوت</i></span></button>
+  </div>
+
+  <h3>وش هي المهارة؟ <span class="en">What is a Skill</span></h3>
+  <p>ملف تعليمات يحفظ <b>طريقتك</b> في شغلة معيّنة: الشكل، والترتيب، والخطوات. Claude يرجع له كل ما احتاجه، فيطلع الشغل بنفس الجودة كل مرة. وعنده مهارات جاهزة يسلّمك فيها <b>ملف حقيقي</b>:</p>
+  <div class="cards">
+    <div><b>PowerPoint</b><i>.pptx</i><small>عروض للحصة بألوان مدرستك.</small></div>
+    <div><b>Word</b><i>.docx</i><small>أوراق عمل جاهزة للطباعة.</small></div>
+    <div><b>Excel</b><i>.xlsx</i><small>جداول بمعادلات شغالة.</small></div>
+    <div><b>PDF</b><i>.pdf</i><small>ملفات تقرأها وتلخّصها وتصدّرها.</small></div>
+  </div>
+  <div class="prompt"><div class="h"><b>ورقة عمل</b><button class="copy" type="button">نسخ</button></div>
+  <p>سوّ لي ورقة عمل لدرس [اسم الدرس] للصف [الصف] بثلاث مستويات: سهل ومتوسط وتحدي، مع مفتاح الإجابة، كملف Word جاهز للطباعة.</p></div>
+
+  <h3>اختبار يتصحح ويتسجّل لحاله <span class="en">Quiz + Google Sheets</span></h3>
+  <p><b>المهارات ما لها حد، حدّها تفكيرك:</b> أي شغلة تتكرر تقدرين تعلّمينها له، حتى صناعة فيديو تعليمي مثل هذا.</p>
+  <p>Claude يقدر يسوي لك اختبار (مثل اختبار التمكين الرقمي) ويربطه بـ <b>Google Sheets</b>: كل ما اختبرت طالبة، ينحط عندها «سلّمت» أو «لم تسلّم»، والجدول يرتّب الفصول ويحسب النسبة لكل فصل، مثل جدول متابعة مشروع LinkedIn.</p>
+  <div class="prompt"><div class="h"><b>اختبار مربوط بجدول</b><button class="copy" type="button">نسخ</button></div>
+  <p>سوّ لي اختبار تمكين رقمي من ١٠ أسئلة في Google Form، واربطه بجدول Google Sheets. أبي في الجدول ورقة ملخص فيها لكل فصل: العدد، وكم سلّمت، وكم لم تسلّم، والنسبة. الفصول: أولى ١ إلى أولى ٥.</p></div>
+
+  <h3>اصنعي مهارتك <span class="en">Make your own</span></h3>
+  <ol class="steps">
+    <li><div>اشتغلي مع Claude مرة وحدة لين يطلع الشغل زي ما تبين.</div></li>
+    <li><div>قولي له: <b>«حوّل طريقتنا هذي إلى مهارة»</b>.</div></li>
+    <li><div>تلقينها من القائمة الجانبية: <span class="ui">Plugins</span> ← تبويب <span class="ui">Skills</span>. ولإضافة جديدة: <span class="ui">Add</span> ← <span class="ui">Create with Claude</span>. ومن بعدها جملة وحدة تكفي: «حضّر درس بكرة»، «اكتب رسالة لأولياء الأمور»، «انشر الدرس كرابط».</div></li>
+  </ol>
+
+  <h3>الموصلات و ElevenLabs <span class="en">Connectors</span></h3>
+  <p>الموصل يربط Claude ببرامجك: Google Drive، وGmail، والتقويم، وCanva. ومن أحلاها <b>ElevenLabs</b>: يحوّل النص لصوت طبيعي بالعربي ولغات كثيرة، فيه مكتبة آلاف الأصوات، وتقدرين تصممين صوت جديد أو تنسخين صوتك.</p>
+  <ol class="steps">
+    <li><div>سوّي حساب في <code>elevenlabs.io</code>.</div></li>
+    <li><div>في Claude: القائمة الجانبية <span class="ui">Plugins</span> ← تبويب <span class="ui">Connectors</span> ← <span class="ui">ElevenLabs</span> ← <span class="ui">Connect</span>، وسجّلي دخولك.</div></li>
+    <li><div>اطلبي الصوت، واختاري من الأصوات اللي تطلع لك، وClaude يحطه داخل الدرس أو يسوي منه مقطع فيديو.</div></li>
+  </ol>
+  <div class="prompt"><div class="h"><b>صوت للدرس</b><button class="copy" type="button">نسخ</button></div>
+  <p>سجّل لي شرح هذا الدرس بصوت معلمة سعودية، كل شريحة مقطع صوتي قصير، وحط زر تشغيل الصوت داخل كل شريحة.</p></div>
+  <div class="note"><b>صوتك أنتِ:</b> في ElevenLabs ← Voices ← Instant Voice Clone، ترفعين دقيقتين أو ثلاث من كلامك، وتأكدين إن الصوت صوتك. نسخ الصوت يحتاج اشتراك مدفوع.</div>
+</template>
+
+<!-- ============ Lesson 8: plugins ============ -->
+<template id="l8">
+  <div class="lhead"><div><span class="eyebrow">PLUGINS · <span>الإضافات</span></span><h2>الإضافات</h2></div><span class="en">Plugins</span></div>
+  <p class="lead">المهارة طريقة شغل وحدة، والموصل برنامج واحد، أما الإضافة فهي <b>عدّة كاملة</b>: مهارات وموصلات وأوامر جاهزة لشغل معيّن.</p>
+
+  <figure class="vplayer">
+    <video class="lv5" controls playsinline preload="metadata" poster="plugins-cover.jpg" src="plugins-lesson.mp4"></video>
+    <figcaption><b>الإضافات: الفرق بين الثلاثة</b><span>دقيقة · خطوة بخطوة</span></figcaption>
+  </figure>
+
+  <h3>أجزاء الفيديو <span class="en">Jump to a part</span></h3>
+  <div class="vchap">
+<button type="button" class="seek" data-t="0"><span class="ts">0:00</span><span class="ct"><b>البداية</b><i>وش الفرق؟</i></span></button>
+<button type="button" class="seek" data-t="6.13"><span class="ts">0:06</span><span class="ct"><b>الفرق بين الثلاثة</b><i>مهارة · موصل · إضافة</i></span></button>
+<button type="button" class="seek" data-t="20.62"><span class="ts">0:20</span><span class="ct"><b>وين ألقاها؟</b><i>Plugins ← Show all</i></span></button>
+<button type="button" class="seek" data-t="30.11"><span class="ts">0:30</span><span class="ct"><b>مثال: إضافة للتعليم</b><i>سلّم تقدير، استرجاع، تكييف</i></span></button>
+<button type="button" class="seek" data-t="41.11"><span class="ts">0:41</span><span class="ct"><b>الاستخدام</b><i>أمر مختصر أو كلامك العادي</i></span></button>
+<button type="button" class="seek" data-t="50.77"><span class="ts">0:50</span><span class="ct"><b>سوّي إضافتك</b><i>Add ← Upload plugin · Create with Claude</i></span></button>
+  </div>
+
+  <h3>الفرق بين الثلاثة <span class="en">Skill · Connector · Plugin</span></h3>
+  <div class="cards">
+    <div><b>المهارة</b><i>Skill</i><small>طريقة شغل وحدة، مثل نموذج التحضير حقك.</small></div>
+    <div><b>الموصل</b><i>Connector</i><small>برنامج واحد يرتبط بـ Claude، مثل Drive.</small></div>
+    <div class="dark"><b>الإضافة</b><i>Plugin</i><small>عدّة كاملة: مهارات + موصلات + أوامر جاهزة.</small></div>
+  </div>
+
+  <h3>التثبيت والاستخدام <span class="en">Install &amp; use</span></h3>
+  <ol class="steps">
+    <li><div>من القائمة الجانبية اضغطي <span class="ui">Plugins</span>، وعند <span class="ui">Your plugins</span> اضغطي <span class="ui">Show all</span>.</div></li>
+    <li><div>لإضافة جديدة: زر <span class="ui">Add</span> ← <span class="ui">Upload plugin</span> أو <span class="ui">Create with Claude</span>.</div></li>
+    <li><div>استخدميها بأمر مختصر يبدأ بـ <code>/</code>، أو اطلبي بكلامك العادي، وClaude يختار المهارة المناسبة.</div></li>
+  </ol>
+  <div class="prompt"><div class="h"><b>جرّبي</b><button class="copy" type="button">نسخ</button></div>
+  <p>سوّ لي سلّم تقدير لمشروع الكتابة للصف الأول الثانوي: أربعة معايير وأربعة مستويات، بلغة واضحة للطالبات.</p></div>
+  <div class="note"><b>شاركي زميلاتك:</b> تقدرين تجمعين مهاراتك في إضافة وحدة وتشاركينها، فيشتغل القسم كله بنفس الطريقة.</div>
+</template>
+
+<!-- ============ Lesson 9: GitHub and skills series ============ -->
+<template id="l9">
+  <div class="lhead"><div><span class="eyebrow">GITHUB &amp; SKILLS · <span>المهارات</span></span><h2>GitHub وأجمل المهارات</h2></div><span class="en">GitHub · Skills</span></div>
+  <p class="lead">سلسلة من خمس حلقات قصيرة، كل وحدة أقل من ٣ دقايق: وش هو GitHub ببساطة، وبعدها أجمل وأشهر المهارات، للمعلمات وللمبرمجين، وآخرها كيف تثبّتينها خطوة بخطوة. وكل الروابط في آخر الدرس.</p>
+
+  <h3>الحلقة 1: وش هو GitHub؟ ووش دخله بـ Claude <span class="en">Episode 1</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="github-ep1-cover.jpg" src="github-ep1-lesson.mp4"></video>
+    <figcaption><b>وش هو GitHub؟ ووش دخله بـ Claude</b><span>دقيقتين · خزانة ملفات، ٣ مزايا، والمهارة = دليل تعليمات</span></figcaption>
+  </figure>
+
+  <h3>الحلقة 2: مفضلاتي: HyperFrames وElevenLabs وHumanizer <span class="en">Episode 2</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="github-ep2-cover.jpg" src="github-ep2-lesson.mp4"></video>
+    <figcaption><b>مفضلاتي: HyperFrames وElevenLabs وHumanizer</b><span>دقيقتين · فيديو بدون مونتاج، صوتك أنتِ، وكتابة طبيعية</span></figcaption>
+  </figure>
+
+  <h3>الحلقة 3: مهارات المبرمجين: التفكير والتخطيط <span class="en">Episode 3</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="github-ep3-cover.jpg" src="github-ep3-lesson.mp4"></video>
+    <figcaption><b>مهارات المبرمجين: التفكير والتخطيط</b><span>دقيقتين و٤٥ ثانية · Superpowers وKarpathy وMatt Pocock وAgent Skills وAnthropic</span></figcaption>
+  </figure>
+
+  <h3>الحلقة 4: مهارات التصميم: دروس أجمل <span class="en">Episode 4</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="github-ep4-cover.jpg" src="github-ep4-lesson.mp4"></video>
+    <figcaption><b>مهارات التصميم: دروس أجمل</b><span>دقيقتين · UI UX Pro Max وTaste وImpeccable وimg2threejs</span></figcaption>
+  </figure>
+
+  <h3>الحلقة 5: مهارات التوفير، والتثبيت خطوة بخطوة <span class="en">Episode 5</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="github-ep5-cover.jpg" src="github-ep5-lesson.mp4"></video>
+    <figcaption><b>مهارات التوفير، والتثبيت خطوة بخطوة</b><span>دقيقتين · Ponytail وCaveman وGraphify وFind Skills، وكيف تثبّتين</span></figcaption>
+  </figure>
+  <h3>طريقتين للتثبيت <span class="en">Install</span></h3>
+  <ol class="steps">
+    <li><div><b>في تطبيق Claude:</b> من القائمة الجانبية اضغطي <span class="ui">Plugins</span>، اكتبي اسم المهارة في البحث، وإذا طلعت لك اضغطي <span class="ui">+</span>.</div></li>
+    <li><div><b>في Claude Code:</b> انسخي رابط المهارة من القائمة اللي تحت، الصقيه لـ Claude، واكتبي: «ثبّت لي هذه المهارة».</div></li>
+  </ol>
+  <div class="note"><b>نصيحتي:</b> لا تثبّتين كل شيء مرة وحدة. اختاري مهارة وحدة تحل مشكلة عندك، وجربيها أسبوع.</div>
+
+  <h3>روابط كل المهارات <span class="en">All the links</span></h3>
+  <p>جنب كل مهارة زر <b>نسخ</b>: انسخي الرابط والصقيه لـ Claude.</p>
+  <div class="prompt"><div class="h"><b>HyperFrames · فيديو تعليمي بدون مونتاج</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/heygen-com/hyperframes</code></p></div>
+  <div class="prompt"><div class="h"><b>ElevenLabs · الصوت، وحتى صوتك أنتِ</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/elevenlabs/skills</code></p></div>
+  <div class="prompt"><div class="h"><b>Humanizer · كتابة طبيعية (أقوى بالإنجليزي)</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/blader/humanizer</code></p></div>
+  <div class="prompt"><div class="h"><b>Superpowers · يخطّط ويسألك قبل ما يبدأ</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/obra/superpowers</code></p></div>
+  <div class="prompt"><div class="h"><b>Karpathy Skills · أربع قواعد: فكّر، بسّط، عدّل بدقة، وهدف واضح</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/multica-ai/andrej-karpathy-skills</code></p></div>
+  <div class="prompt"><div class="h"><b>Matt Pocock Skills · مهارات صغيرة، كل وحدة لشغلة</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/mattpocock/skills</code></p></div>
+  <div class="prompt"><div class="h"><b>Agent Skills · مراحل أي مشروع من الفكرة للتسليم</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/addyosmani/agent-skills</code></p></div>
+  <div class="prompt"><div class="h"><b>Anthropic Skills · Word وPowerPoint وExcel وPDF</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/anthropics/skills</code></p></div>
+  <div class="prompt"><div class="h"><b>UI UX Pro Max · مكتبة تصميم: أنماط وألوان وخطوط</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/nextlevelbuilder/ui-ux-pro-max-skill</code></p></div>
+  <div class="prompt"><div class="h"><b>Taste · ذوق المصمم، بدون المكرر</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/Leonxlnx/taste-skill</code></p></div>
+  <div class="prompt"><div class="h"><b>Impeccable · مراجِعة التصميم: افحص ولمّع وبسّط</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/pbakaus/impeccable</code></p></div>
+  <div class="prompt"><div class="h"><b>img2threejs · صورة ← مجسّم ثلاثي الأبعاد</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/img2threejs/img2threejs</code></p></div>
+  <div class="prompt"><div class="h"><b>Ponytail · الخبير الكسول: أقل كود وأقل استهلاك</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/DietrichGebert/ponytail</code></p></div>
+  <div class="prompt"><div class="h"><b>Caveman · ردود قصيرة ومباشرة</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/JuliusBrussee/caveman</code></p></div>
+  <div class="prompt"><div class="h"><b>Graphify · خريطة لمشروعك (لا تستخدمينه على ملفات فيها أسماء طالبات)</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/Graphify-Labs/graphify</code></p></div>
+  <div class="prompt"><div class="h"><b>Find Skills · تدوّر لك على المهارة المناسبة</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/vercel-labs/skills</code></p></div>
+  <div class="note"><b>انتبهي:</b> أغلب هالمهارات صنعها مطوّرين مستقلين، مو Anthropic. ثبّتي من الرابط الأصلي بس، ولا تعطين أي مهارة ملفات فيها بيانات طالبات.</div>
+</template>
+
+<!-- ============ Lesson 10: scheduled tasks ============ -->
+<template id="l10">
+  <div class="lhead"><div><span class="eyebrow">SCHEDULED · <span>المهام المجدولة</span></span><h2>خلّي Claude يشتغل وأنتِ مشغولة</h2></div><span class="en">Scheduled tasks</span></div>
+  <p class="lead">وصلتِ الحد في الاشتراك، أو عندك شغل يتكرر كل أسبوع؟ تجدولين المهمة مرة وحدة، وClaude يشتغل عليها لحاله في الوقت اللي تختارينه.</p>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="sched-cover.jpg" src="sched-lesson.mp4"></video>
+    <figcaption><b>المهام المجدولة خطوة بخطوة</b><span>دقيقة · على الواجهة الحقيقية</span></figcaption>
+  </figure>
+
+  <h3>الخطوات <span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><div>من القائمة الجانبية اضغطي <span class="ui">Scheduled</span>، وبعدها <span class="ui">New task</span> فوق على اليمين.</div></li>
+    <li><div>اكتبي اسم للمهمة، والصقي الشرح: وش تبين Claude يسوي بالضبط، بكلامك العادي.</div></li>
+    <li><div>اختاري الوقت: يومي، أو أسبوعي، والساعة اللي تناسبك. واضغطي <span class="ui">Create</span>.</div></li>
+    <li><div>من صفحة المهمة: <span class="ui">Run now</span> يشغّلها الحين، وزر <span class="ui">Active</span> يوقفها أو يرجّعها.</div></li>
+  </ol>
+  <h3>أفكار جاهزة <span class="en">Ideas</span></h3>
+  <div class="prompt"><div class="h"><b>ملخص البريد كل صباح</b><button class="copy" type="button">نسخ</button></div><p>كل صباح الساعة ٧، اقرأ بريدي من أمس ولخّص لي المهم في نقاط: وش يحتاج رد، ووش فيه موعد، ووش أقدر أتجاهله.</p></div>
+  <div class="prompt"><div class="h"><b>تذكير التحاضير كل أحد</b><button class="copy" type="button">نسخ</button></div><p>كل يوم أحد الساعة ٦ صباحًا، شوف خطة الأسبوع في ملف الخطة الفصلية، وقول لي وش الدروس اللي لازم أحضّرها هالأسبوع.</p></div>
+  <div class="note"><b>انتبهي:</b> المهمة المجدولة تشتغل حتى وأنتِ بعيدة، فاكتبي فيها بوضوح وش مسموح يسوي. وقبل أي إرسال أو حذف، خليه يحفظ مسودة بس.</div>
+</template>
+
+<!-- ============ Lesson 11: beautiful design ============ -->
+<template id="l11">
+  <div class="lhead"><div><span class="eyebrow">DESIGN · <span>التصميم</span></span><h2>سر التصميم الجميل</h2></div><span class="en">Beautiful design with Claude</span></div>
+
+  <h3>الحلقة 1: سر التصميم الجميل (١) <span class="en">Episode 1</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="web-ep2-cover.jpg" src="web-ep2-lesson.mp4"></video>
+    <figcaption><b>سر التصميم الجميل (١)</b><span>دقيقة و١٥ · صورة مرجعية، ٣ تصاميم، رقم ٩٩٪، وقت أطول</span></figcaption>
+  </figure>
+
+  <h3>الحلقة 2: سر التصميم الجميل (٢) <span class="en">Episode 2</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="web-ep3-cover.jpg" src="web-ep3-lesson.mp4"></video>
+    <figcaption><b>سر التصميم الجميل (٢)</b><span>دقيقة و١٥ · ممنوعات، خطوة خطوة، ملاحظات دقيقة، عين ثانية</span></figcaption>
+  </figure>
+
+  <h3>الحلقة 3: قالب جاهز… يصير درسك <span class="en">Episode 3</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="web-ep5-cover.jpg" src="web-ep5-lesson.mp4"></video>
+    <figcaption><b>قالب جاهز… يصير درسك</b><span>٥٠ ثانية · Slidesgo و Canva، أرسلي الرابط، درسك بقالب جديد</span></figcaption>
+  </figure>
+
+  <h3>جمل جاهزة تنسخينها <span class="en">Prompts</span></h3>
+  <div class="prompt"><div class="h"><b>ثلاث تصاميم</b><button class="copy" type="button">نسخ</button></div><p>سوّ لي ثلاث تصاميم مختلفة للصفحة الرئيسية في صفحة وحدة، وورّني كيف تطلع على الجوال، وأنا أختار.</p></div>
+  <div class="prompt"><div class="h"><b>أعطيه رقم</b><button class="copy" type="button">نسخ</button></div><p>هذي صورة موقع عجبني. أبي التصميم يشبهها بنسبة ٩٩٪ في الألوان والمسافات والخطوط، وكمّل لين توصل لها.</p></div>
+  <div class="prompt"><div class="h"><b>درسي على قالب يعجبني</b><button class="copy" type="button">نسخ</button></div><p>عجبني هذا العرض (الرابط تحت). أبيك تصمم درسي الجاي على نفس القالب، وتحط فيه ألعاب وأنشطة تفاعلية، وتطلع لي معه الدليل الاسترشادي.</p></div>
+
+  <h3>روابط <span class="en">Links</span></h3>
+  <div class="prompt"><div class="h"><b>Taste · ذوق التصميم بدون المكرر</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/Leonxlnx/taste-skill</code></p></div>
+  <div class="prompt"><div class="h"><b>Cook · كل خطوات ليون في مهارة وحدة</b><button class="copy" type="button">نسخ</button></div><p><code>https://github.com/Leonxlnx/cook</code></p></div>
+  <div class="prompt"><div class="h"><b>Dribbble · صور مرجعية لمواقع جميلة</b><button class="copy" type="button">نسخ</button></div><p><code>https://dribbble.com</code></p></div>
+  <div class="prompt"><div class="h"><b>Slidesgo · قوالب عروض مجانية</b><button class="copy" type="button">نسخ</button></div><p><code>https://slidesgo.com</code></p></div>
+</template>
+
+<!-- ============ Lesson 12: Claude pro series ============ -->
+<template id="l12">
+  <div class="lhead"><div><span class="eyebrow">GO PRO · <span>الاحتراف</span></span><h2>محترفة Claude</h2></div><span class="en">From chat to pro</span></div>
+  <p class="lead">سبع حلقات بأمثلة حقيقية من شغل المعلمة: موقع نادي القراءة، ولوحة متابعة درجات الفصل.</p>
+
+  <h3>الحلقة 1: من المحادثة إلى Claude Code <span class="en">Episode 1</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="pro-ep1-cover.jpg" src="pro-ep1-lesson.mp4"></video>
+    <figcaption><b>من المحادثة إلى Claude Code</b><span>دقيقة و٢٢ · نفس الطلب في المحادثة وفي Claude Code، لوحة متابعة الفصول</span></figcaption>
+  </figure>
+  <div class="cards">
+    <div><b>المحادثة</b><i>Chat</i><small>سؤال وجواب، وصفحات صغيرة.</small></div>
+    <div class="dark"><b>Claude Code</b><i>Build</i><small>يكتب الملفات ويبني: موقع، لوحة متابعة، صفحة تعريفية، محتوى كامل.</small></div>
+  </div>
+  <div class="prompt"><div class="h"><b>ابني أداتك</b><button class="copy" type="button">نسخ</button></div><p>أبي لوحة متابعة لدرجات فصولي: لكل فصل نسبة التسليم ومتوسط الدرجات، وقائمة بالطالبات اللي يحتجن متابعة بدون أسماء. اعرض لي أربع تصاميم مختلفة أول، وأنا أختار.</p></div>
+
+  <h3>الحلقة 2: الهدف أهم من الأمر <span class="en">Episode 2</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="pro-ep2-cover.jpg" src="pro-ep2-lesson.mp4"></video>
+    <figcaption><b>الهدف أهم من الأمر</b><span>دقيقة و١٠ · قبل وبعد، كتابة /goal في مربع الكتابة، Claude يسألك</span></figcaption>
+  </figure>
+  <p><b>الفكرة:</b> الذكاء الاصطناعي يعرف الخطوات. اللي ما يعرفه هو هدفك. في Claude Code اكتبي <code>/goal</code> وبعده هدفك النهائي، ويكمل يشتغل لحاله لين يتحقق (في الإصدارات الحديثة).</p>
+  <div class="prompt"><div class="h"><b>أمر الهدف</b><button class="copy" type="button">نسخ</button></div><p>/goal موقع نادي القراءة في مدرستي جاهز ويفتح في الجوال. قبل ما تبدأ اسألني كل اللي تحتاجه.</p></div>
+  <div class="prompt"><div class="h"><b>بدون /goal: قولي هدفك وخليه يسألك</b><button class="copy" type="button">نسخ</button></div><p>أبي صفحة تعريفية عني كمعلمة أحطها في لينكدإن. قبل ما تبدأ، اسألني كل الأسئلة اللي تحتاجها.</p></div>
+
+  <h3>الحلقة 3: اختاري العقل، واختاري الجهد <span class="en">Episode 3</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="pro-ep3-cover.jpg" src="pro-ep3-lesson.mp4"></video>
+    <figcaption><b>اختاري العقل، واختاري الجهد</b><span>دقيقة و١٣ · العقول، من وين تختارينها تحت مربع الكتابة، الجهد، زر الإيقاف</span></figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <tr><td><b>Haiku</b></td><td>الأسرع والأبسط: صياغة جملة، تصحيح إملائي.</td></tr>
+    <tr><td><b>Sonnet</b></td><td>متوسط في السرعة والذكاء، للشغل اليومي.</td></tr>
+    <tr><td><b>Opus</b></td><td>ذكي جدًا، بس أبطأ وأغلى.</td></tr>
+    <tr><td><b>Fable</b></td><td>الأعلى ذكاءً، والأعلى استهلاكًا.</td></tr>
+    <tr><td><b>الجهد</b> <span class="en">Effort</span></td><td>كم يفكر. Max يطلع نتيجة أحسن بس يخلّص رصيدك أسرع.</td></tr>
+  </table></div>
+  <div class="note"><b>شفتيه ماشي غلط؟</b> لا تنتظرين. اضغطي زر الإيقاف (المربع) أو مفتاح <code>Esc</code>، وعدّلي طلبك.</div>
+
+  <h3>الحلقة 4: راجعي، وعدّلي، وانشري <span class="en">Episode 4</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="pro-ep4-cover.jpg" src="pro-ep4-lesson.mp4"></video>
+    <figcaption><b>راجعي، وعدّلي، وانشري</b><span>٤٤ ثانية · «عجبك؟»، تعديل بكلمة قبل وبعد، انشري على رابطك</span></figcaption>
+  </figure>
+  <div class="prompt"><div class="h"><b>تعديل بذوقك</b><button class="copy" type="button">نسخ</button></div><p>غيّر ألوان الموقع للأخضر، وحط صور حقيقية من مكتبة المدرسة بدل الصور الجاهزة (بأرفقها لك).</p></div>
+  <div class="prompt"><div class="h"><b>النشر على رابطك</b><button class="copy" type="button">نسخ</button></div><p>ساعدني أنشر هذا الموقع على GitHub Pages برابط خاص فيني، خطوة خطوة.</p></div>
+
+  <h3>الحلقة 5: وضع الخطة، وأوضاع العمل <span class="en">Episode 5</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="pro-ep5-cover.jpg" src="pro-ep5-lesson.mp4"></video>
+    <figcaption><b>وضع الخطة، وأوضاع العمل</b><span>دقيقة و١٤ · قبل وبعد، كتابة /plan، قائمة الأوضاع الثلاثة</span></figcaption>
+  </figure>
+  <div class="cards">
+    <div><b>يستأذنك</b><small>قبل كل تعديل.</small></div>
+    <div class="dark"><b>قبول التعديلات</b><i>Accept edits</i><small>ما يقاطعك كل شوي. المفضّل عندي.</small></div>
+    <div><b>الخطة</b><i>Plan</i><small>يكتب الخطة كاملة، وأنتِ توافقين قبل ما يبدأ.</small></div>
+  </div>
+  <div class="prompt"><div class="h"><b>وضع الخطة</b><button class="copy" type="button">نسخ</button></div><p>/plan أبي أنشر الموقع على رابط خاص فيني، بس ما أعرف الخطوات.</p></div>
+
+  <h3>الحلقة 6: صانع المهارات، وقاعدة الشطيرة <span class="en">Episode 6</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="pro-ep6-cover.jpg" src="pro-ep6-lesson.mp4"></video>
+    <figcaption><b>صانع المهارات، وقاعدة الشطيرة</b><span>دقيقة · كتابة /skill-creator، و Plugins ← Add ← Create with Claude، قاعدة الشطيرة</span></figcaption>
+  </figure>
+  <ol class="steps">
+    <li><div>في Claude Code اكتبي <code>/skill-creator</code>.</div></li>
+    <li><div>أو في التطبيق: <span class="ui">Plugins</span> ← <span class="ui">Add</span> ← <span class="ui">Create with Claude</span>.</div></li>
+    <li><div>قسّمي: مهارة للنص، ومهارة للتصميم، ومهارة للصوت. لقمة لقمة، مو مهارة وحدة عامة.</div></li>
+  </ol>
+  <div class="prompt"><div class="h"><b>مهارة لمدرستي</b><button class="copy" type="button">نسخ</button></div><p>اصنع مهارة عن مدرستي: اسمها، وألوانها، وشعارها، وطريقة التحضير عندنا (أهداف ← تمهيد ← نشاط). واقرأها كل مرة قبل ما تبدأ أي شغل لنا.</p></div>
+
+  <h3>الحلقة 7: النصيحة الأهم <span class="en">Episode 7</span></h3>
+  <figure class="vplayer">
+    <video controls playsinline preload="metadata" poster="pro-ep7-cover.jpg" src="pro-ep7-lesson.mp4"></video>
+    <figcaption><b>النصيحة الأهم</b><span>٤٧ ثانية · الساعة ٢ بالليل، الفوز الصغير، اشحني طاقتك</span></figcaption>
+  </figure>
+  <div class="note"><b>نصيحتي:</b> ارضي بالفوز الصغير. إذا تعقّد الموضوع ساعة أو ساعتين، سكّري اللابتوب: نامي بدري، وكلي زين، وصلّي، وارجعي له بكرة. الحل يجيك في دقايق.</div>
+</template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const LESSONS=[
+  {id:"lesson-1",t:"ورشة Claude من البداية",s:"From the beginning"},
+  {id:"lesson-2",t:"إضافة Chrome",s:"Chrome · Telegram · WhatsApp"},
+  {id:"lesson-3",t:"ربط Google Drive",s:"Connectors"},
+  {id:"lesson-4",t:"Claude وكلاسيرا",s:"Claude + Classera"},
+  {id:"lesson-5",t:"الدروس التفاعلية",s:"Interactive lessons"},
+  {id:"lesson-6",t:"من درس إلى رابط",s:"GitHub Pages"},
+  {id:"lesson-7",t:"المهارات والموصلات",s:"Skills · ElevenLabs"},
+  {id:"lesson-8",t:"الإضافات",s:"Plugins"},
+  {id:"lesson-9",t:"GitHub والمهارات",s:"GitHub · Skills"},
+  {id:"lesson-10",t:"المهام المجدولة",s:"Scheduled tasks"},
+  {id:"lesson-11",t:"سر التصميم الجميل",s:"Beautiful design"},
+  {id:"lesson-12",t:"محترفة Claude",s:"From chat to pro"}
+];
+const KEY="claude-teachers-done";
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}}
+const vurl=(id,t)=>`https://drive.google.com/file/d/${id}/view`+(t?`?t=${t}`:"");
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+function firstOpen(){const l=LESSONS.find(l=>!done.has(l.id));return (l||LESSONS[0]).id}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(!h||h==="home")return{home:true,id:firstOpen(),p:0};
+  const [id,pg]=h.split("/");
+  if(LESSONS.some(l=>l.id===id))return{id,p:Math.max(0,(parseInt(pg,10)||1)-1)};
+  return{id:firstOpen(),p:0,top:true};
+}
+function current(){return route().id}
+/* Split one lesson into pages: intro, then one page per video part or per section */
+function paginate(frag){
+  const kids=[...frag.children],head=kids.find(k=>k.classList.contains("lhead"));
+  const pages=[];let cur=[];const flush=()=>{if(cur.length)pages.push({els:cur});cur=[]};
+  kids.forEach(el=>{
+    if(el===head)return;
+    if(el.classList.contains("chapters")){flush();el.querySelectorAll("details.ch").forEach(d=>pages.push({ch:d,vid:el.dataset.vid}));return}
+    if(el.tagName==="H3"){flush();cur.push(el);return}
+    if(el.classList.contains("vchap")&&cur.length===1&&cur[0].tagName==="H3"&&pages.length){pages[pages.length-1].els.push(...cur,el);cur=[];return}
+    if(el.classList.contains("note")&&!cur.length&&pages.length){const lp=pages[pages.length-1];(lp.extra=lp.extra||[]).push(el);return}
+    cur.push(el);
+  });
+  flush();
+  return{head,pages:pages.map((pg,k)=>{
+    const sec=document.createElement("section");sec.className="lpage";let title="المقدمة";
+    if(pg.ch){
+      const d=pg.ch,t=+d.dataset.t,ct=d.querySelector(".ct");title=ct.querySelector("b").textContent;
+      sec.innerHTML=`<div class="chead"><span class="ts">${fmt(t)}</span><div class="ct">${ct.innerHTML}</div></div>`;
+      const body=d.querySelector(".cbody");sec.appendChild(body);
+      const a=document.createElement("a");a.className="btn jump";a.target="_blank";a.rel="noopener";
+      a.href=vurl(pg.vid,t);a.textContent="شاهدي هذا الجزء من "+fmt(t)+" ←";body.appendChild(a);
+    }else{
+      if(pg.els[0].tagName==="H3"&&k>0)title=pg.els[0].childNodes[0].textContent.trim();
+      pg.els.forEach(e=>sec.appendChild(e));
+    }
+    (pg.extra||[]).forEach(e=>sec.appendChild(e));
+    return{el:sec,title};
+  })};
+}
+let curPages=[],curPage=0,renderedId=null;
+function showPage(k){
+  if(!curPages.length)return;
+  const art=main.querySelector("article.lesson");
+  curPage=Math.min(Math.max(0,k),curPages.length-1);
+  art.querySelectorAll("video").forEach(v=>{if(!curPages[curPage].el.contains(v))v.pause()});
+  curPages.forEach((pg,i)=>{pg.el.hidden=i!==curPage});
+  // animation restarts each time a page appears
+  const pe=curPages[curPage].el;pe.style.animation="none";void pe.offsetWidth;pe.style.animation="";
+  putAcc();
+  art.querySelector(".lsnum").innerHTML=`الجزء <b>${curPage+1}</b> من ${curPages.length}`;
+  art.querySelector(".lstitle").textContent=curPages[curPage].title;
+  art.querySelectorAll(".lsbar button").forEach((b,i)=>{b.classList.toggle("on",i===curPage);b.classList.toggle("seen",i<curPage)});
+  const cur=renderedId,i=LESSONS.findIndex(l=>l.id===cur),prev=LESSONS[i-1],next=LESSONS[i+1],last=curPage===curPages.length-1;
+  const c=art.querySelector(".check");
+  const prevBtn=curPage>0?`<a class="btn ghost" href="#${cur}/${curPage}">→ السابق</a>`:prev?`<a class="btn ghost" href="#${prev.id}">→ الدرس السابق</a>`:"";
+  const nextBtn=!last?`<a class="btn" href="#${cur}/${curPage+2}">التالي ←</a>`:next?`<a class="btn" href="#${next.id}">الدرس التالي: ${next.t} ←</a>`:"";
+  c.innerHTML=(last?`<label><input type="checkbox" id="chk-${cur}" ${done.has(cur)?"checked":""}> خلّصت هذا الدرس</label>`:`<span class="hintx">كمّلي للجزء التالي</span>`)+`<div class="pager">${prevBtn}${nextBtn}</div>`;
+  const inp=c.querySelector("input");
+  if(inp)inp.addEventListener("change",e=>{
+    const was=done.size,box=e.target.getBoundingClientRect();
+    e.target.checked?done.add(cur):done.delete(cur);save();render();
+    if(e.target.checked&&done.size>was){confetti(box.left+box.width/2,box.top,30,1);setTimeout(()=>onLessonDone(done.size===LESSONS.length),300)}
+  });
+}
+function render(){
+  const r=route(),cur=r.id,i=LESSONS.findIndex(l=>l.id===cur);
+  document.body.classList.toggle("home",!!r.home);
+  const sb=document.getElementById("startBtn");if(sb)sb.textContent=done.size?(done.size>=LESSONS.length?"راجعي الدورة ←":"كمّلي الدورة ←"):"ابدئي الدورة ←";
+  renderedId=cur;
+  nav.innerHTML=LESSONS.map((l,k)=>`<li><a href="#${l.id}" class="${l.id===cur?"on":""} ${done.has(l.id)?"fin":""}" ${l.id===cur?'aria-current="page"':""}><span class="n">${done.has(l.id)?"✓":k+1}</span><span class="t">${l.t}${l.soon?'<span class="soon">قريبًا</span>':""}<em>${l.s}</em></span></a></li>`).join("");
+  main.innerHTML="";
+  const art=document.createElement("article");art.className="lesson";
+  const tr=document.createElement("div");tr.className="mtrack";tr.setAttribute("aria-hidden","true");tr.innerHTML='<div class="mwalker"></div>';
+  const {head,pages}=paginate(document.getElementById("l"+(i+1)).content.cloneNode(true));
+  if(head)art.appendChild(head);
+  art.appendChild(tr);
+  curPages=pages;
+  const ls=document.createElement("div");ls.className="lstep";
+  ls.innerHTML=`<div class="lsrow"><span class="lsnum"></span><span class="lstitle"></span></div><div class="lsbar">${pages.map((p,k)=>`<button type="button" aria-label="الجزء ${k+1}: ${p.title.replace(/"/g,"")}" title="${p.title.replace(/"/g,"")}"></button>`).join("")}</div>`;
+  art.appendChild(ls);
+  ls.querySelectorAll(".lsbar button").forEach((b,k)=>b.addEventListener("click",()=>{location.hash=cur+"/"+(k+1)}));
+  pages.forEach(p=>art.appendChild(p.el));
+  // video buttons
+  art.querySelectorAll(".video").forEach(v=>{v.querySelector("a").href=vurl(v.dataset.vid,+v.dataset.t||0)});
+  // chapters: timestamp label + jump button, one open at a time
+  initAnim(art);
+  const v5=art.querySelector("video.lv5");
+  if(v5)art.querySelectorAll(".vchap .seek").forEach(b=>b.addEventListener("click",()=>{v5.currentTime=+b.dataset.t;v5.play().catch(()=>{});v5.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"center"})}));
+  if(typeof journeySync==="function")journeySync();
+  if(typeof finM!=="undefined"&&finM&&!r.home)requestAnimationFrame(()=>startTrack(art));
+  const c=document.createElement("div");c.className="check";
+  art.appendChild(c);main.appendChild(art);
+  showPage(r.p);
+  art.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",e=>{
+    e.preventDefault();
+    const p=b.closest(".prompt").querySelector("p");
+    const ok=()=>{b.textContent="تم النسخ";setTimeout(()=>b.textContent="نسخ",1600)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="انسخيه الحين"};
+    try{navigator.clipboard.writeText(p.innerText).then(ok,sel)}catch(err){sel()}
+  }));
+  const n=LESSONS.filter(l=>done.has(l.id)).length;
+  finaleText(n);
+  document.getElementById("pct").textContent=n+" من "+LESSONS.length;
+  document.getElementById("fill").style.width=(n/LESSONS.length*100)+"%";
+}
+
+/* ===== Buddy outfits (one per page) ===== */
+const ACCS=[
+ ['bulb','<g class="acc acc-bulb"><g class="glow"><rect x="40" y="-50" width="28" height="26" fill="#F4CF6E"/><rect x="35" y="-45" width="38" height="16" fill="#F4CF6E"/><rect x="48" y="-42" width="12" height="6" fill="#E9A23B"/></g><rect x="44" y="-24" width="20" height="8" fill="#B9B4AC"/><rect x="47" y="-16" width="14" height="5" fill="#8E8981"/></g>'],
+ ['sunglasses','<g class="acc"><rect x="22" y="18" width="26" height="15" fill="#111"/><rect x="61" y="18" width="26" height="15" fill="#111"/><rect x="47" y="21" width="15" height="4" fill="#111"/><rect x="26" y="21" width="7" height="4" fill="#777"/><rect x="65" y="21" width="7" height="4" fill="#777"/></g>'],
+ ['mug','<g class="acc"><rect x="120" y="28" width="22" height="24" fill="#C9C5BE"/><rect x="142" y="33" width="7" height="13" fill="#C9C5BE"/><rect x="124" y="31" width="14" height="4" fill="#3a2a22"/><g class="acc-steam"><rect x="125" y="12" width="3" height="11" fill="#B9B4AC"/><rect x="134" y="8" width="3" height="13" fill="#B9B4AC"/></g></g>'],
+ ['detective','<g class="acc"><rect x="16" y="-18" width="76" height="18" fill="#1F1E1D"/><rect x="16" y="-7" width="76" height="5" fill="#6B4A2B"/><rect x="4" y="-2" width="100" height="6" fill="#1F1E1D"/><g class="acc-bob"><circle cx="134" cy="24" r="12" fill="rgba(160,190,255,.3)" stroke="#5B4BB7" stroke-width="5"/><rect x="140" y="34" width="6" height="16" fill="#5B4BB7"/></g></g>'],
+ ['headphones','<g class="acc"><rect x="2" y="-12" width="104" height="7" fill="#2F4F8F"/><rect x="-2" y="-8" width="8" height="24" fill="#2F4F8F"/><rect x="102" y="-8" width="8" height="24" fill="#2F4F8F"/><rect x="-8" y="12" width="16" height="22" fill="#2F4F8F"/><rect x="100" y="12" width="16" height="22" fill="#2F4F8F"/><g class="acc-up"><rect x="122" y="-20" width="5" height="16" fill="#2F4F8F"/><rect x="116" y="-8" width="9" height="7" fill="#2F4F8F"/><rect x="127" y="-20" width="8" height="4" fill="#2F4F8F"/></g></g>'],
+ ['heart','<g class="acc acc-up" fill="#E05A4F"><rect x="112" y="-40" width="8" height="6"/><rect x="124" y="-40" width="8" height="6"/><rect x="108" y="-34" width="28" height="8"/><rect x="112" y="-26" width="20" height="6"/><rect x="118" y="-20" width="8" height="5"/></g>'],
+ ['sparkler','<g class="acc"><rect x="118" y="38" width="30" height="4" fill="#1F1E1D"/><g class="acc-spark" fill="#F4CF6E"><rect x="150" y="30" width="4" height="4"/><rect x="156" y="38" width="4" height="4"/><rect x="150" y="46" width="4" height="4"/><rect x="160" y="28" width="3" height="3"/><rect x="162" y="46" width="3" height="3"/><rect x="146" y="24" width="3" height="3"/></g></g>'],
+ ['skate','<g class="acc"><rect x="-6" y="86" width="122" height="7" fill="#5A2A3A"/><rect x="8" y="93" width="12" height="12" fill="#E9B949"/><rect x="88" y="93" width="12" height="12" fill="#E9B949"/></g>'],
+ ['bubbles','<g class="acc acc-bub"><circle cx="126" cy="22" r="7" fill="none" stroke="#8E8981" stroke-width="3"/><circle cx="138" cy="6" r="10" fill="none" stroke="#8E8981" stroke-width="3"/></g>'],
+ ['clock','<g class="acc"><circle cx="128" cy="-16" r="17" fill="#F3F1EC" stroke="#1F1E1D" stroke-width="4"/><rect class="acc-hand" x="126.5" y="-29" width="3" height="13" fill="#D4876A"/><rect x="127" y="-17" width="10" height="3" fill="#1F1E1D"/></g>'],
+ ['laptop','<g class="acc"><rect x="14" y="38" width="80" height="42" fill="#2A2A2E"/><rect class="acc-screen" x="19" y="43" width="70" height="32" fill="#D4876A"/><rect x="40" y="55" width="28" height="4" fill="#F3F1EC"/><rect x="6" y="80" width="96" height="7" fill="#3A3A3F"/></g>']
+];
+function putAcc(svg){
+  svg=svg||document.querySelector("#walker svg");if(!svg)return;
+  const grp=svg.querySelector(".m-grp");if(!grp)return;
+  grp.querySelectorAll(".acc").forEach(a=>a.remove());
+  const li=Math.max(0,LESSONS.findIndex(l=>l.id===renderedId));
+  const a=ACCS[(li+curPage)%ACCS.length];
+  const holder=svg.querySelector(".m-body")||grp;
+  holder.insertAdjacentHTML("beforeend",a[1].replace('<g class="acc','<g data-acc="'+a[0]+'" class="acc'));
+}
+/* Animated Chrome walkthrough: 6 scenes, cursor path per scene [x%, y% of stage, delay ms, click?] */
+const SCENES=[
+  {cap:"افتحي Chrome واكتبي في العنوان: chromewebstore.google.com، وابحثي عن Claude",url:"chromewebstore.google.com",cur:[[30,14,0],[48,58,1600,1]]},
+  {cap:"تأكدي إن الناشر Anthropic، واضغطي Add to Chrome، وبعدها Add extension",url:"chromewebstore.google.com/detail/claude",cur:[[84,31,300,1],[64,42,1900,1]]},
+  {cap:"اضغطي أيقونة الإضافات، وثبّتي Claude بالدبوس عشان يكون ظاهر دايمًا",url:"chromewebstore.google.com/detail/claude",cur:[[96,14,300,1],[95,30,1300,1]]},
+  {cap:"اضغطي أيقونة Claude: تنفتح لوحة جانبية، سجّلي دخول بنفس حسابك",url:"chromewebstore.google.com/detail/claude",cur:[[90.5,14,300,1],[82,59,1800,1]]},
+  {cap:"اطلبي اللي تبينه. أول مرة على أي موقع بيستأذنك: اختاري Allow once",url:"classera.com",cur:[[70,75,400],[73,50.5,1700,1]]},
+  {cap:"وهو يشتغل يطلع شريط أعلى الصفحة. تقدرين توقفينه بأي لحظة من Stop",url:"classera.com",cur:[[60,22,900],[61,23,1700,1]]}
+];
+let animTimers=[],animAuto=null;
+function initAnim(root){
+  animTimers.forEach(clearTimeout);animTimers=[];clearInterval(animAuto);animAuto=null;
+  const fig=root.querySelector(".anim");if(!fig)return;
+  const stage=fig.querySelector(".stage"),cur=fig.querySelector(".cursor"),typed=fig.querySelector(".typed");
+  const dots=fig.querySelector(".dots"),play=fig.querySelector(".play");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let step=0,playing=!reduce;
+  dots.innerHTML=SCENES.map((_,k)=>`<button type="button" aria-label="الخطوة ${k+1}"></button>`).join("");
+  const later=(fn,ms)=>animTimers.push(setTimeout(fn,reduce?0:ms));
+  function show(n){
+    animTimers.forEach(clearTimeout);animTimers=[];
+    step=(n+SCENES.length)%SCENES.length;const sc=SCENES[step];
+    stage.dataset.step=step;
+    fig.querySelector(".capn").textContent=step+1;fig.querySelector(".capt").textContent=sc.cap;
+    [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===step));
+    stage.querySelectorAll("[data-show]").forEach(el=>{
+      const on=el.dataset.show.split(",").map(Number).includes(step);
+      if(!on){el.classList.remove("on");return}
+      const already=el.classList.contains("on");
+      if(already)return;
+      later(()=>el.classList.add("on"),+el.dataset.delay||0);
+    });
+    if(step===0&&!reduce){typed.textContent="";[...sc.url].forEach((ch,k)=>later(()=>typed.textContent+=ch,250+k*45))}
+    else typed.textContent=sc.url;
+    sc.cur.forEach(([x,y,d,click])=>later(()=>{cur.style.left=x+"%";cur.style.top=y+"%";
+      if(click)later(()=>{cur.classList.remove("click");void cur.offsetWidth;cur.classList.add("click")},800)},d));
+  }
+  function setPlay(p){playing=p;play.textContent=p?"❚❚":"▶";play.setAttribute("aria-label",p?"إيقاف مؤقت":"تشغيل");
+    clearInterval(animAuto);if(p)animAuto=setInterval(()=>show(step+1),5200)}
+  fig.querySelector(".next").addEventListener("click",()=>{show(step+1);setPlay(playing)});
+  fig.querySelector(".prev").addEventListener("click",()=>{show(step-1);setPlay(playing)});
+  play.addEventListener("click",()=>setPlay(!playing));
+  [...dots.children].forEach((d,k)=>d.addEventListener("click",()=>{show(k);setPlay(false)}));
+  show(0);setPlay(playing);
+}
+/* ===== Pixel mascot, built from rectangles and animated with GSAP ===== */
+const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let mUid=0;
+function mascotSVG(fill,eye){
+  const u="m"+(++mUid);
+  return `<svg class="mascot" viewBox="-40 -60 190 150" aria-hidden="true"><defs><clipPath id="${u}"><rect x="-60" y="-200" width="240" height="286"/></clipPath></defs>
+  <ellipse class="m-shadow" cx="54" cy="88" rx="56" ry="5" fill="rgba(31,30,29,.14)"/>
+  <g class="m-grp">
+    <g clip-path="url(#${u})">${[11,32,64,85].map(x=>`<rect class="m-leg" x="${x}" y="60" width="11" height="26" fill="${fill}"/>`).join("")}</g>
+    <g class="m-body">
+      <rect x="4" y="0" width="100" height="66" fill="${fill}"/>
+      <g class="m-eyes"><rect x="30" y="20" width="9" height="15" fill="${eye}"/><rect x="69" y="20" width="9" height="15" fill="${eye}"/></g>
+      <rect class="m-lh" x="-14" y="32" width="20" height="20" fill="${fill}"/>
+      <rect class="m-rh" x="102" y="32" width="20" height="20" fill="${fill}"/>
+      <g class="m-db" opacity="0"><rect x="-24" y="39" width="156" height="6" fill="#22211F"/><rect x="-34" y="24" width="12" height="36" fill="#22211F"/><rect x="130" y="24" width="12" height="36" fill="#22211F"/></g>
+    </g>
+  </g></svg>`;
+}
+function mount(id,fill,eye){const host=document.getElementById(id);host.innerHTML=mascotSVG(fill,eye);const s=host.querySelector("svg");
+  const q=c=>s.querySelector(c);return{svg:s,grp:q(".m-grp"),body:q(".m-body"),eyes:q(".m-eyes"),lh:q(".m-lh"),rh:q(".m-rh"),db:q(".m-db"),legs:s.querySelectorAll(".m-leg"),shadow:q(".m-shadow")}}
+let trackTl=null;
+function startTrack(root){
+  if(trackTl){trackTl.kill();trackTl=null}
+  const track=root&&root.querySelector(".mtrack");if(!track)return;
+  const host=track.querySelector(".mwalker");host.id="walker";
+  const m=mount("walker","#DD775B","#22211F");
+  putAcc(m.svg);
+  const W=Math.max(0,track.clientWidth-host.offsetWidth);
+  if(REDUCE||!window.gsap){host.style.left=W+"px";return}
+  const L=m.legs,tl=gsap.timeline({repeat:-1});trackTl=tl;
+  const walk=(from,to,at,dir)=>{ // legs swing from the hip in pairs while the body bobs
+    const D=Math.max(.6,Math.abs(to-from)/95);let n=Math.round(D/.16);if(n%2)n++;
+    tl.to(m.eyes,{x:4*dir,duration:.2},at)
+      .fromTo(host,{x:from},{x:to,duration:D,ease:"none"},at)
+      .to([L[0],L[2]],{rotation:16,transformOrigin:"50% 0%",duration:.08,yoyo:true,repeat:n-1,ease:"sine.inOut"},at)
+      .to([L[1],L[3]],{rotation:-16,transformOrigin:"50% 0%",duration:.08,yoyo:true,repeat:n-1,ease:"sine.inOut"},at)
+      .to(m.body,{y:-3,duration:.08,yoyo:true,repeat:n-1,ease:"sine.inOut"},at);
+    return at+D;
+  };
+  const lift=(at,reps)=>{ // crouch, grab the dumbbell, curl it overhead, hold at the top, put it down
+    tl.to(m.eyes,{x:0,duration:.2},at)
+      .to(m.body,{y:6,duration:.12,ease:"power3.in"},at+.2).to(m.db,{opacity:1,duration:.05},at+.32)
+      .to(m.body,{y:0,duration:.15,ease:"power2.out"},at+.37);
+    let t=at+.6;
+    for(let k=0;k<reps;k++){
+      tl.to([m.lh,m.rh,m.db],{y:-46,duration:.3,ease:"power2.out"},t)
+        .to(m.legs,{scaleY:.88,transformOrigin:"50% 100%",duration:.3,ease:"power2.out"},t)
+        .to(m.eyes,{scaleY:.35,transformOrigin:"50% 50%",duration:.12},t+.18);
+      t+=.3+.27;
+      tl.to([m.lh,m.rh,m.db],{y:0,duration:.3,ease:"power2.inOut"},t)
+        .to(m.legs,{scaleY:1,duration:.3,ease:"power2.inOut"},t)
+        .to(m.eyes,{scaleY:1,duration:.12},t);
+      t+=.3+(k===reps-1?.4:.12);
+    }
+    tl.to(m.body,{y:6,duration:.12,ease:"power3.in"},t).to(m.db,{opacity:0,duration:.05},t+.12).to(m.body,{y:0,duration:.15},t+.17);
+    return t+.45;
+  };
+  let t=walk(W,W*.55,0,-1);
+  t=lift(t+.2,3);
+  blink(tl,m,t);jump(tl,m,t+.3,26);
+  t=walk(W*.55,0,t+1.2,-1);
+  t=walk(0,W,t+.5,1);
+}
+function lean(tl,m,dir,at){ // look to one side: eyes, body and legs move in one beat
+  tl.to(m.eyes,{x:4*dir,duration:.4,ease:"power2.out"},at)
+    .to(m.body,{rotation:3*dir,x:3*dir,y:-4,svgOrigin:"54 66",duration:.4,ease:"power2.out"},"<")
+    .to(m.legs,{rotation:i=>[7,8,8,9][i]*dir,scaleY:i=>[1.3,1.25,1.2,1.15][i],transformOrigin:"50% 100%",duration:.4,ease:"power2.out"},"<");
+}
+function straighten(tl,m,at){tl.to(m.eyes,{x:0,duration:.35,ease:"power2.inOut"},at).to(m.body,{rotation:0,x:0,y:0,svgOrigin:"54 66",duration:.35,ease:"power2.inOut"},"<").to(m.legs,{rotation:0,scaleY:1,duration:.35,ease:"power2.inOut"},"<")}
+function blink(tl,m,at){tl.to(m.eyes,{scaleY:.1,transformOrigin:"50% 50%",duration:.07,yoyo:true,repeat:1,ease:"power1.inOut"},at)}
+function jump(tl,m,at,h=48){
+  tl.to(m.body,{y:8,duration:.1,ease:"power3.in"},at).to([m.lh,m.rh],{y:6,duration:.1,ease:"power3.in"},"<")
+    .addLabel("up")
+    .to(m.body,{y:0,duration:.12,ease:"power2.out"},"up").to([m.lh,m.rh],{y:-14,duration:.2,ease:"power2.out"},"up")
+    .to(m.grp,{y:-h,duration:.38,ease:"sine.out"},"up").to(m.shadow,{scaleX:.6,opacity:.5,svgOrigin:"54 88",duration:.38,ease:"sine.out"},"up")
+    .to(m.grp,{y:0,duration:.22,ease:"power3.in"},"up+=0.42").to(m.shadow,{scaleX:1,opacity:1,svgOrigin:"54 88",duration:.22,ease:"power3.in"},"<")
+    .to([m.lh,m.rh],{y:5,duration:.05},"up+=0.64").to([m.lh,m.rh],{y:0,duration:.18,ease:"power2.out"},">");
+}
+function wave(tl,m,at,times=3){
+  tl.to(m.rh,{y:-26,x:-2,duration:.25,ease:"power2.out"},at);
+  for(let k=0;k<times;k++)tl.to(m.rh,{rotation:-28,transformOrigin:"0% 100%",duration:.16,ease:"sine.inOut"}).to(m.rh,{rotation:6,transformOrigin:"0% 100%",duration:.16,ease:"sine.inOut"});
+  tl.to(m.rh,{rotation:0,y:0,x:0,duration:.25,ease:"power2.inOut"});
+}
+function stomp(tl,m,at,beats=4){ // alternate tilt + raised hand, like a little happy dance
+  for(let k=0;k<beats;k++){const d=k%2?1:-1,t=at+k*.32;
+    tl.to(m.body,{rotation:5*d,svgOrigin:"54 66",y:-3,duration:.14,ease:"power2.out"},t)
+      .to(d<0?m.lh:m.rh,{y:-30,duration:.14,ease:"power2.out"},t).to(d<0?m.rh:m.lh,{y:0,duration:.14},t)
+      .to(m.legs,{scaleY:i=>(d<0?[.8,.85,1.1,1.1]:[1.1,1.1,.85,.8])[i],transformOrigin:"50% 100%",duration:.14},t);
+  }
+  tl.to(m.body,{rotation:0,y:0,svgOrigin:"54 66",duration:.2},at+beats*.32).to([m.lh,m.rh],{y:0,duration:.2},"<").to(m.legs,{scaleY:1,duration:.2},"<");
+}
+const CF=["#D4876A","#A9532F","#E9B949","#5C9EA0","#22211F"];
+function confetti(x,y,n=46,spread=1){ // pixel confetti in a fixed layer at viewport x,y
+  if(REDUCE||!window.gsap)return;
+  const layer=document.createElement("div");layer.className="cfx";document.body.appendChild(layer);
+  for(let k=0;k<n;k++){const p=document.createElement("i");p.style.background=CF[k%CF.length];layer.appendChild(p);
+    const a=-Math.PI/2+(Math.random()-.5)*2.2*spread,v=180+Math.random()*260;
+    gsap.set(p,{x,y,scale:.6+Math.random()*.8});
+    gsap.to(p,{x:x+Math.cos(a)*v,duration:1.5+Math.random()*.6,ease:"power2.out"});
+    gsap.to(p,{y:y+Math.sin(a)*v,duration:.55,ease:"power2.out",onComplete:()=>gsap.to(p,{y:"+="+(260+Math.random()*200),opacity:0,duration:1.1,ease:"power1.in"})});
+    gsap.to(p,{rotation:(Math.random()-.5)*720,duration:1.8});
+  }
+  setTimeout(()=>layer.remove(),2600);
+}
+let heroM,finM,toastM,toastTl;
+function startMascots(){
+  finM=mount("finMascot","#DD775B","#22211F");
+  toastM=mount("toastMascot","#DD775B","#22211F");
+  startTrack(document.querySelector("article.lesson"));
+  if(REDUCE||!window.gsap)return;
+  // Finale: a little dance whenever it scrolls into view
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)cheerFinale(false)}),{threshold:.5});
+  io.observe(document.getElementById("finStage"));
+}
+function cheerFinale(burst){
+  if(REDUCE||!window.gsap||!finM)return;
+  gsap.killTweensOf([finM.grp,finM.body,finM.lh,finM.rh,finM.legs,finM.eyes,finM.shadow]);
+  const t=gsap.timeline();jump(t,finM,0,40);stomp(t,finM,.8,4);jump(t,finM,2.2,52);
+  if(burst){const r=document.getElementById("finStage").getBoundingClientRect();
+    confetti(r.left+r.width*.3,r.bottom-60,40,.8);setTimeout(()=>confetti(r.left+r.width*.7,r.bottom-60,40,.8),380)}
+}
+function celebrate(x,y,all){
+  confetti(x,y,all?90:50,all?1.4:1);
+  const toast=document.getElementById("toast");
+  document.getElementById("toastT").textContent=all?"خلّصتِ الدورة كاملة!":"أحسنتِ!";
+  document.getElementById("toastS").textContent=all?"أنتِ الحين جاهزة تشتغلين بذكاء مع Claude":"خلّصتِ درس، كمّلي على التالي";
+  if(REDUCE||!window.gsap){toast.style.transform="translate(-50%,0)";setTimeout(()=>toast.style.transform="",2600);return}
+  if(toastTl)toastTl.kill();
+  toastTl=gsap.timeline();
+  toastTl.fromTo(toast,{xPercent:-50,yPercent:140,x:0},{yPercent:0,duration:.45,ease:"back.out(1.6)"});
+  jump(toastTl,toastM,.3,30);stomp(toastTl,toastM,1.1,3);
+  toastTl.to(toast,{yPercent:160,duration:.4,ease:"power2.in"},"+=1.2");
+  if(all)cheerFinale(true);
+}
+function finaleText(n){
+  const t=document.getElementById("finTitle"),p=document.getElementById("finText");if(!t)return;
+  if(n===LESSONS.length){t.textContent="خلّصتِ الدورة كاملة. فخورين فيك!";p.textContent="الحين جرّبي كل يوم شي جديد مع Claude. أسبوعين من الاستخدام أنفع من عشر دورات."}
+  else if(n>0){t.textContent=`خلّصتِ ${n} من ${LESSONS.length}. كمّلي، قرّبتي!`;p.textContent="كل درس تخلّصينه ساعة توفّرينها من وقتك في التحضير والتصحيح."}
+}
+document.getElementById("cheerBtn").addEventListener("click",()=>cheerFinale(true));
+if(window.gsap)gsap.set("#toast",{xPercent:-50,yPercent:160,x:0,left:"50%"});
+
+/* ===== Journey: seven stages, one per milestone ===== */
+const STAGES=[
+ {img:"journey/stage1.jpg",pos:[36,90],pose:"sit",face:1,
+  t:"البداية: خذي نفس، وشوفي الطريق",en:"Rest, then look ahead",
+  x:"قبل ما نمشي، نجلس شوي ونطالع الطريق قدامنا. فيه اثنتا عشرة محطة، وكل محطة خطوة تقرّبك من القمة. ما يحتاج تستعجلين."},
+ {img:"journey/stage2.jpg",pos:[66,77.5],pose:"stand",face:-1,
+  t:"العلم يفتح لنا العالم",en:"Knowledge opens the world",
+  x:"في العالم أشياء كثيرة ما تعلمناها للحين. كل ما تعلّمنا أكثر، انفتحت مداركنا وصار فهمنا للعالم أوسع وأجمل. هذي خريطة دروسك، اضغطي أي محطة وابدئي.",map:true},
+ {img:"journey/stage3.jpg",pos:[55,73],pose:"sit",face:-1,
+  t:"استمتعي بالرحلة",en:"Enjoy the journey",
+  x:"أحيانًا ننتظر آخر الرحلة ونربط فرحتنا بالنتيجة، وننسى نستمتع بالطريق. وأنتِ تشتغلين على نفسك وتتعلمين، لا تأجلين سعادتك لين توصلين. استمتعي بكل خطوة."},
+ {img:"journey/stage4.jpg",pos:[57,90],pose:"stand",face:1,
+  t:"لا تقارنين بذرك بحصاد غيرك",en:"Your seed, your harvest",
+  x:"وأنتِ تستكشفين بتشوفين ناس وصلوا قمم بعيدة واشتغلوا على نفسهم كثير. لا تلتفتين للمقارنة، ركّزي على طريقك أنتِ، فما يصلح نقارن بذرنا بحصاد غيرنا."},
+ {img:"journey/stage5.jpg",pos:[73,88],pose:"stand",face:-1,
+  t:"خذي الإلهام وكمّلي",en:"Borrow inspiration, keep walking",
+  x:"ما فيه مانع نطالع شغل غيرنا ونتعلم منه. ناخذ منه إلهام، ونرجع لطريقنا، ونشتغل أفضل ونبدع أكثر."},
+ {img:"journey/stage6.jpg",pos:[86,84],pose:"stand",face:-1,zoom:[69,24],
+  t:"قرّبنا من القمة",en:"Almost there",
+  x:"شوفي وين وصلتِ. القمة صارت قدامك، وباقي خطوة أخيرة."},
+ {img:"journey/stage7.jpg",pos:[84.7,50.6],pose:"cheer",face:0,side:"left",
+  t:"وصلتِ القمة! لازم تكونين فخورة بنفسك",en:"Be proud of yourself",
+  x:"وتذكري دايمًا إن القمة تتسع للجميع. إذا عندك معلومة انشريها لغيرك، لأن العالِم ينفع غيره، والعابد نفعه لنفسه.",
+  q:"قال ﷺ: «فضلُ العالِمِ على العابدِ كفضلِ القمرِ ليلةَ البدرِ على سائرِ الكواكب»<small>رواه أبو داود والترمذي</small>"}
+];
+let stageShown=-1,sceneM=null,idleTl=null,layFront="layA";
+STAGES.forEach(st=>{const im=new Image();im.src=st.img});
+function unlockedStage(){const n=LESSONS.filter(l=>done.has(l.id)).length;return n>=LESSONS.length?6:Math.min(n+1,5)}
+function sceneEls(){return{a:document.getElementById("layA"),b:document.getElementById("layB"),w:document.getElementById("sceneWalker")}}
+function setPose(st){
+  if(!sceneM)return;
+  if(idleTl){idleTl.kill();idleTl=null}
+  const m=sceneM,G=window.gsap;
+  if(!G){return}
+  G.set([m.body,m.lh,m.rh,m.legs,m.eyes,m.grp],{clearProps:"transform"});
+  if(st.pose==="sit"){G.set(m.legs,{scaleY:.35,transformOrigin:"50% 100%"});G.set(m.body,{y:17});G.set(m.shadow,{attr:{cy:88}})}
+  G.set(m.eyes,{x:3*(st.face||0)});
+  if(REDUCE)return;
+  idleTl=G.timeline({repeat:-1,repeatDelay:.6});
+  if(st.pose==="cheer"){stomp(idleTl,m,0,4);jump(idleTl,m,1.4,40);blink(idleTl,m,2.6)}
+  else if(st.pose==="sit"){blink(idleTl,m,1.2);idleTl.to(m.eyes,{x:-3*(st.face||1),duration:.4},2.2).to(m.eyes,{x:3*(st.face||1),duration:.4},3.6);blink(idleTl,m,4.4);idleTl.to(m.body,{y:15,duration:.5,yoyo:true,repeat:1,ease:"sine.inOut"},5)}
+  else{blink(idleTl,m,1);lean(idleTl,m,st.face||1,1.8);straighten(idleTl,m,2.8);wave(idleTl,m,3.4,2);blink(idleTl,m,5.2)}
+}
+
+/* Lesson map drawn on stage 2 */
+const CPINS=[[30,86],[43,73],[31,61],[47,51],[66,45],[84,37],[103,31],[121,24],[136,15],[146,30],[110,8],[80,10]],CTAGS=["الورشة","إضافة Chrome","Google Drive","Claude وكلاسيرا","الدروس التفاعلية","من درس إلى رابط","المهارات والموصلات","الإضافات","GitHub والمهارات","المهام المجدولة","سر التصميم","محترفة Claude"];
+function drawCmap(){
+  const svg=document.getElementById("cmap");if(!svg)return;
+  const cur=LESSONS.findIndex(l=>l.id===current());
+  let d=`M${CPINS[0][0]},${CPINS[0][1]}`;
+  for(let k=1;k<CPINS.length;k++){const [x0,y0]=CPINS[k-1],[x1,y1]=CPINS[k];d+=` Q${(x0+x1)/2+(k%2?8:-8)},${(y0+y1)/2} ${x1},${y1}`}
+  let segs="";
+  for(let k=1;k<CPINS.length;k++){const [x0,y0]=CPINS[k-1],[x1,y1]=CPINS[k],fin=done.has(LESSONS[k-1].id);
+    segs+=`<path class="route ${fin?"done":""}" d="M${x0},${y0} Q${(x0+x1)/2+(k%2?8:-8)},${(y0+y1)/2} ${x1},${y1}"/>`}
+  let pins="";
+  CPINS.forEach(([x,y],i)=>{const fin=done.has(LESSONS[i].id),w=CTAGS[i].length*1.15+3.4,tx=x+((i%2||x>125)?-(w/2+3.4):(w/2+3.4));
+    pins+=`<a href="#lesson-${i+1}" aria-label="الدرس ${i+1}: ${LESSONS[i].t}">${i===cur?`<circle class="halo" cx="${x}" cy="${y}" r="2.2"/>`:""}
+      <circle class="pin ${fin?"fin":""}" cx="${x}" cy="${y}" r="2.2"/><text class="pnum" x="${x}" y="${y+.2}">${fin?"✓":i+1}</text>
+      <g class="ptag"><rect x="${tx-w/2}" y="${y-1.9}" width="${w}" height="3.8" rx="1.9"/><text x="${tx}" y="${y+.2}">${CTAGS[i]}</text></g></a>`});
+  svg.innerHTML=segs+pins;
+}
+function paintStage(k){
+  const st=STAGES[k];
+  document.getElementById("sStep").textContent=`المرحلة ${k+1} من ${STAGES.length}`;
+  document.getElementById("sTitle").textContent=st.t;
+  document.getElementById("sEn").textContent=st.en;
+  document.getElementById("sText").textContent=st.x;
+  document.querySelector(".stext").classList.toggle("side",st.side==="left");
+  const q=document.getElementById("sQuote");if(st.q){q.innerHTML=st.q;q.hidden=false}else q.hidden=true;
+  const w=sceneEls().w;w.style.left=st.pos[0]+"%";w.style.top=st.pos[1]+"%";
+  drawCmap();document.getElementById("cmap").classList.toggle("on",!!st.map);
+  setPose(st);
+  const un=unlockedStage();
+  document.querySelectorAll("#sDots button").forEach((d,i)=>{d.classList.toggle("on",i===k);d.classList.toggle("open",i<=un);d.classList.toggle("lock",i>un);d.textContent=i>un?"·":String(i+1)});
+  document.getElementById("sPrev").disabled=k<=0;document.getElementById("sNext").disabled=k>=un;
+}
+function showStage(k,animate){
+  const un=unlockedStage();if(k>un||k<0)return;
+  const {a,b,w}=sceneEls(),front=document.getElementById(layFront),back=front===a?b:a;
+  const G=window.gsap,st=STAGES[k],prev=STAGES[stageShown];
+  if(!animate||!G||REDUCE||stageShown<0){
+    front.style.backgroundImage=`url(${st.img})`;front.style.opacity=1;back.style.opacity=0;stageShown=k;paintStage(k);return;
+  }
+  back.style.backgroundImage=`url(${st.img})`;
+  const tl=G.timeline({onComplete:()=>{layFront=back.id}});
+  const toSummit=prev&&prev.zoom&&k===stageShown+1;
+  // Claude hops out, the scene morphs, Claude lands in the new spot
+  const inner=document.getElementById("sceneMascot");
+  tl.to(inner,{opacity:0,y:-30,duration:.3,ease:"power2.in"},0);
+  if(toSummit){
+    front.style.transformOrigin=`${prev.zoom[0]}% ${prev.zoom[1]}%`;
+    tl.to(front,{scale:2.6,duration:1.6,ease:"power2.in"},.1)
+      .fromTo(back,{opacity:0,scale:1.25,filter:"blur(6px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:1,ease:"power2.out"},1.25)
+      .to(front,{opacity:0,duration:.6},1.35);
+  }else{
+    front.style.transformOrigin="50% 60%";
+    tl.to(front,{scale:1.12,filter:"blur(8px)",opacity:0,duration:1.1,ease:"power2.inOut"},.1)
+      .fromTo(back,{opacity:0,scale:1.14,filter:"blur(8px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:1.2,ease:"power2.out"},.25);
+  }
+  tl.call(()=>{stageShown=k;paintStage(k)},null,toSummit?1.3:.7)
+    .to(".stext",{opacity:0,duration:.25},0).fromTo(".stext",{opacity:0,y:16},{opacity:1,y:0,duration:.5,ease:"power2.out"},toSummit?1.5:.9)
+    .fromTo(inner,{opacity:0,y:-60},{opacity:1,y:0,duration:.55,ease:"bounce.out"},toSummit?2.1:1.2)
+    .set([front],{clearProps:"transform,filter"},toSummit?2.4:1.6);
+  if(k===6)tl.call(()=>{const r=document.getElementById("scene").getBoundingClientRect();confetti(r.left+r.width*.3,r.top+r.height*.5,70,1.3);setTimeout(()=>confetti(r.left+r.width*.7,r.top+r.height*.5,70,1.3),350)},null,2.3);
+}
+function initJourney(){
+  const dots=document.getElementById("sDots");if(!dots)return;
+  dots.innerHTML=STAGES.map((_,i)=>`<button type="button" aria-label="المرحلة ${i+1}">${i+1}</button>`).join("");
+  dots.querySelectorAll("button").forEach((d,i)=>d.addEventListener("click",()=>{if(i<=unlockedStage())showStage(i,true)}));
+  document.getElementById("sPrev").addEventListener("click",()=>showStage(stageShown-1,true));
+  document.getElementById("sNext").addEventListener("click",()=>showStage(stageShown+1,true));
+  sceneM=mount("sceneMascot","#DD775B","#22211F");
+  const n0=LESSONS.filter(l=>done.has(l.id)).length;showStage(n0===0?0:unlockedStage(),false);
+}
+function journeySync(){
+  const n=LESSONS.filter(l=>done.has(l.id)).length,el=document.getElementById("jstat");
+  if(el)el.innerHTML=n>=LESSONS.length?"<b>وصلتِ القمة!</b> خلّصتِ كل الدروس":`خلّصتِ <b>${n}</b> من ${LESSONS.length} · كل درس يفتح مرحلة جديدة`;
+  if(stageShown>=0)paintStage(stageShown);
+}
+function onLessonDone(all){
+  const target=unlockedStage(),sec=document.querySelector(".journey");
+  sec.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"start"});
+  setTimeout(()=>{
+    if(all&&stageShown<5){showStage(5,true);setTimeout(()=>showStage(6,true),2600)}
+    else showStage(target,true);
+  },REDUCE?0:650);
+}
+initJourney();
+startMascots();
+document.getElementById("startBtn").addEventListener("click",e=>{e.preventDefault();
+  if(location.hash==="#journey"){wasHome=false;render();window.scrollTo({top:0})}else location.hash="journey"});
+let wasHome=route().home;
+window.addEventListener("hashchange",()=>{
+  const r=route(),art=main.querySelector("article.lesson");
+  if(!r.home&&!wasHome&&!r.top&&r.id===renderedId&&art){showPage(r.p);art.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"start"});return}
+  const fromHome=wasHome;wasHome=!!r.home;render();
+  if(r.home||r.top||fromHome)window.scrollTo({top:0});
+  else document.querySelector(".grid").scrollIntoView({behavior:"auto",block:"start"});
+});
+render();
+</script>
+
+</body></html>
